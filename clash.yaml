@@ -1,11 +1,7 @@
-# Mihomo/Clash config v6: Actions-tested alive nodes (url-test) + self-registered free WARP direct only
-# WARNING: contains WARP private-key. Anyone with this file/link can use this WARP account.
-# Node pool tested 2026-12-29 by GitHub Actions (run 52345722433) from an overseas runner:
-# 29/258 candidates answered generate_204; ASIA-AUTO holds those 29 alive nodes, delay-sorted.
-# Alive on an overseas runner does NOT guarantee usable from mainland China; device url-test decides.
-# WARP: only WARP-DIRECT-195 (162.159.195.1:2408, device-verified ~213-227ms, colo=LAX)
-# WARP group contains only WARP-DIRECT-195 (relay removed in v5 to avoid
-# concurrent same-account handshakes kicking the session during delay tests).
+# Mihomo/Clash config v7: per linux.do topic 3444425 original prompt
+# Self-registered free WARP, three known endpoints in fallback group (no url-test),
+# remote-dns-resolve true, dns 1.1.1.1/8.8.8.8, CN direct via Loyalsoldier rule-sets (GEOIP needs MMDB download from GitHub, unreliable in CN), rest WARP.
+# WARNING: contains WARP private-key. Anyone with this file/link can use this account.
 mixed-port: 7890
 allow-lan: false
 mode: rule
@@ -33,241 +29,10 @@ dns:
   - 223.5.5.5
   - 119.29.29.29
 proxies:
-- name: 🇭🇰 HK-P006-vmess
-  type: vmess
-  server: 157.254.25.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇭🇰 HK-P008-vmess
-  type: vmess
-  server: 157.254.25.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇯🇵 JP-P032-ss
-  type: ss
-  server: 149.88.103.207
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇯🇵 JP-P029-ss
-  type: ss
-  server: 82.47.148.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇯🇵 JP-P028-ss
-  type: ss
-  server: 163.8.44.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇯🇵 JP-P090-vmess
-  type: vmess
-  server: 172.111.146.64
-  port: 80
-  uuid: 05b8c783-7f59-47f9-9923-06a465679f6a
-  alterId: 0
-  cipher: auto
-  udp: true
-  network: ws
-  ws-opts:
-    path: /vmess/
-- name: 🇯🇵 JP-P030-ss
-  type: ss
-  server: 82.47.148.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇯🇵 JP-P033-ss
-  type: ss
-  server: 163.8.44.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇯🇵 JP-P031-ss
-  type: ss
-  server: 82.47.148.27
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇭🇰 HK-P001-ss
-  type: ss
-  server: 151.247.44.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇸🇬 SG-P019-ss
-  type: ss
-  server: 149.88.106.73
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇸🇬 SG-P011-ss
-  type: ss
-  server: 149.88.106.74
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇸🇬 SG-P009-ss
-  type: ss
-  server: 91.124.168.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇸🇬 SG-P012-ss
-  type: ss
-  server: 149.88.107.74
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇸🇬 SG-P013-ss
-  type: ss
-  server: 149.88.107.47
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇸🇬 SG-P010-ss
-  type: ss
-  server: 158.173.142.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇸🇬 SG-P018-ss
-  type: ss
-  server: 158.173.142.209
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇸🇬 SG-P006-vless
-  type: vless
-  server: 217.142.185.237
-  port: 2053
-  uuid: 5c03c190-b7e7-40ee-bdff-df71a1be8e29
-  udp: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 217.142.185.237
-- name: 🇸🇬 SG-P008-vless
-  type: vless
-  server: 213.35.126.38
-  port: 443
-  uuid: 9744a73b-359d-4524-818d-0935f015692c
-  udp: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 213.35.126.38
-- name: 🇭🇰 HK-P005-vless
-  type: vless
-  server: 202.85.53.7
-  port: 48826
-  uuid: c190fa36-269d-4de8-9a34-79125242f061
-  udp: true
-  network: ws
-  ws-opts:
-    path: /?ed=2560fp=chrome
-    headers:
-      Host: 202.85.53.7
-- name: 🇯🇵 JP-P017-ss
-  type: ss
-  server: 8.209.221.90
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: 🇭🇰 HK-P022-vmess
-  type: vmess
-  server: 156.245.232.239
-  port: 35043
-  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
-  alterId: 0
-  cipher: auto
-  udp: true
-  network: ws
-  ws-opts:
-    path: /
-- name: 🇯🇵 JP-P019-ss
-  type: ss
-  server: 8.209.236.2
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: 🇯🇵 JP-P013-ss
-  type: ss
-  server: 8.216.6.223
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: 🇯🇵 JP-P001-ss
-  type: ss
-  server: 8.211.174.60
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: 🇯🇵 JP-P015-ss
-  type: ss
-  server: 8.216.9.217
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: 🇰🇷 KR-P001-vless
-  type: vless
-  server: 152.69.226.63
-  port: 25555
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  udp: true
-  network: ws
-  ws-opts:
-    path: /
-- name: 🇯🇵 JP-P005-ss
-  type: ss
-  server: 8.216.18.167
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: 🇯🇵 JP-P008-ss
-  type: ss
-  server: 8.216.9.154
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: WARP-DIRECT-195
+- name: WARP-1
   type: wireguard
-  server: 162.159.195.1
-  port: 4500
+  server: 162.159.192.214
+  port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:82e9:4da2:88fc:896c:860d
   private-key: MMHmVGpeTMkTHKcGVGSG4bs+rVIlbPW+xIPODh5njGk=
@@ -278,53 +43,55 @@ proxies:
   - 191
   mtu: 1280
   udp: true
+  remote-dns-resolve: true
+  dns:
+  - 1.1.1.1
+  - 8.8.8.8
+- name: WARP-2
+  type: wireguard
+  server: 162.159.192.184
+  port: 2408
+  ip: 172.16.0.2
+  ipv6: 2606:4700:110:82e9:4da2:88fc:896c:860d
+  private-key: MMHmVGpeTMkTHKcGVGSG4bs+rVIlbPW+xIPODh5njGk=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved: *id001
+  mtu: 1280
+  udp: true
+  remote-dns-resolve: true
+  dns:
+  - 1.1.1.1
+  - 8.8.8.8
+- name: WARP-3
+  type: wireguard
+  server: 162.159.192.227
+  port: 2408
+  ip: 172.16.0.2
+  ipv6: 2606:4700:110:82e9:4da2:88fc:896c:860d
+  private-key: MMHmVGpeTMkTHKcGVGSG4bs+rVIlbPW+xIPODh5njGk=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved: *id001
+  mtu: 1280
+  udp: true
+  remote-dns-resolve: true
+  dns:
+  - 1.1.1.1
+  - 8.8.8.8
 proxy-groups:
-- name: PROXY
-  type: select
-  proxies:
-  - WARP
-  - ASIA-AUTO
-  - DIRECT
-- name: ASIA-AUTO
-  type: url-test
+- name: WARP优选
+  type: fallback
   url: https://cp.cloudflare.com/generate_204
-  interval: 600
-  tolerance: 50
-  lazy: true
+  interval: 300
   proxies:
-  - 🇭🇰 HK-P006-vmess
-  - 🇭🇰 HK-P008-vmess
-  - 🇯🇵 JP-P032-ss
-  - 🇯🇵 JP-P029-ss
-  - 🇯🇵 JP-P028-ss
-  - 🇯🇵 JP-P090-vmess
-  - 🇯🇵 JP-P030-ss
-  - 🇯🇵 JP-P033-ss
-  - 🇯🇵 JP-P031-ss
-  - 🇭🇰 HK-P001-ss
-  - 🇸🇬 SG-P019-ss
-  - 🇸🇬 SG-P011-ss
-  - 🇸🇬 SG-P009-ss
-  - 🇸🇬 SG-P012-ss
-  - 🇸🇬 SG-P013-ss
-  - 🇸🇬 SG-P010-ss
-  - 🇸🇬 SG-P018-ss
-  - 🇸🇬 SG-P006-vless
-  - 🇸🇬 SG-P008-vless
-  - 🇭🇰 HK-P005-vless
-  - 🇯🇵 JP-P017-ss
-  - 🇭🇰 HK-P022-vmess
-  - 🇯🇵 JP-P019-ss
-  - 🇯🇵 JP-P013-ss
-  - 🇯🇵 JP-P001-ss
-  - 🇯🇵 JP-P015-ss
-  - 🇰🇷 KR-P001-vless
-  - 🇯🇵 JP-P005-ss
-  - 🇯🇵 JP-P008-ss
-- name: WARP
-  type: select
-  proxies:
-  - WARP-DIRECT-195
+  - WARP-1
+  - WARP-2
+  - WARP-3
+rules:
+- RULE-SET,private,DIRECT
+- RULE-SET,lancidr,DIRECT,no-resolve
+- RULE-SET,direct,DIRECT
+- RULE-SET,cncidr,DIRECT
+- MATCH,WARP优选
 rule-providers:
   direct:
     type: http
@@ -354,9 +121,3 @@ rule-providers:
     interval: 86400
     url: https://testingcf.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/cncidr.txt
     path: ./ruleset/cncidr.txt
-rules:
-- RULE-SET,private,DIRECT
-- RULE-SET,lancidr,DIRECT,no-resolve
-- RULE-SET,direct,DIRECT
-- RULE-SET,cncidr,DIRECT
-- MATCH,PROXY

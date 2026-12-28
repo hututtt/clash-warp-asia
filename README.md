@@ -1,6 +1,15 @@
-# clash.yaml — Actions 实测存活节点 + WARP（v6）
+# clash.yaml — Actions 实测存活节点 + WARP（v7）
 
 Mihomo / Clash 配置：GitHub Actions 实测存活的公开节点自动测速 + 自注册免费 WARP 兜底，国内流量直连。
+
+## v7 变更（2026-12-29，按 linux.do 帖子原版口令重做）
+
+帖子原版（linux.do/t/topic/3444425）与最初执行的那段不同：不测速、不扫段、
+不用亚洲公开节点。v7 按原版：三个指定入口 162.159.192.214 / .184 / .227
+（端口 2408，MTU 1280，remote-dns-resolve true，dns 1.1.1.1/8.8.8.8）
+放 `WARP优选` fallback 组（不用 url-test），国内直连其余走 WARP。
+亚洲节点池和中转全部撤掉。唯一偏离：`GEOIP,CN,DIRECT` 换成 Loyalsoldier
+规则集直连，因为 GEOIP 需要从 GitHub 下载 MMDB，国内不可靠。
 
 ## v6 变更（2026-12-29 真机反馈）
 
