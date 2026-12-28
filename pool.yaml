@@ -1,0 +1,2771 @@
+# Candidate test pool for GitHub Actions delay testing.
+# Sources: asia_candidates_v2 (226 Asia) + v3 CF-fronted nodes (40), deduped.
+# No WARP/WireGuard nodes. Public aggregation nodes, untested.
+mixed-port: 7890
+external-controller: 127.0.0.1:9090
+mode: rule
+log-level: warning
+proxies:
+- name: 🇸🇬 SG-01-vless
+  type: vless
+  server: 172.66.214.132
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  tls: true
+  servername: xx.jimobenpao.com
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /fp=chrome
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇸🇬 SG-02-vless
+  type: vless
+  server: 104.17.139.125
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  tls: true
+  servername: xx.jimobenpao.com
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /fp=chrome
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇸🇬 SG-03-trojan
+  type: trojan
+  server: www.wto.org
+  port: 8443
+  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
+  udp: true
+  sni: jiangjc.pages.dev
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: jiangjc.pages.dev
+- name: 🇸🇬 SG-04-vless
+  type: vless
+  server: www.garmin.com
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  tls: true
+  servername: xx.jimobenpao.com
+  network: ws
+  ws-opts:
+    path: /fp=chrome
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇯🇵 JP-01-vless
+  type: vless
+  server: 104.18.32.1
+  port: 443
+  uuid: 80594c83-d684-48e5-a5fc-ee08fcba622c
+  udp: true
+  tls: true
+  servername: vless.kingdudu.top
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /vless-cf-ws
+    headers:
+      Host: vless.kingdudu.top
+- name: 🇺🇸 CF-01-vless
+  type: vless
+  server: imaginary-warren.video-streams.org
+  port: 443
+  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+  udp: true
+  tls: true
+  servername: imaginary-warren.video-streams.org
+  network: ws
+  ws-opts:
+    path: /wsfp=chrome
+    headers:
+      Host: imaginary-warren.video-streams.org
+- name: 🇫🇮 CF-02-vless
+  type: vless
+  server: hub.victoriamet.net
+  port: 443
+  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
+  udp: true
+  tls: true
+  servername: hub.victoriamet.net
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /gateway/v1/ws/0b9a45f442be0384dc7d896585f0f588fp=chrome
+    headers:
+      Host: hub.victoriamet.net
+- name: 🇭🇰 HK-01-vmess
+  type: vmess
+  server: qtkdr8jxe3wefxjm.v.3dns.vip
+  port: 443
+  uuid: f23bb427-c1f9-4373-876c-2f43e9f790f3
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: qtkdr8jxe3wefxjm.v.3dns.vip
+  network: ws
+  ws-opts:
+    path: /ws-vmess
+    headers:
+      Host: qTKDR8jXE3wEFxJM.v.3dns.vip
+- name: 🇭🇰 HK-02-vmess
+  type: vmess
+  server: nycqg19zkwacpm1b.v.3dns.vip
+  port: 443
+  uuid: f23bb427-c1f9-4373-876c-2f43e9f790f3
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: NYcQg19zkwaCPM1B.v.3dns.vip
+  network: ws
+  ws-opts:
+    path: /ws-vmess
+    headers:
+      Host: NYcQg19zkwaCPM1B.v.3dns.vip
+- name: 🇯🇵 JP-02-vmess
+  type: vmess
+  server: suzhihan.eu.org
+  port: 443
+  uuid: 0b873cff-11ab-4716-c41a-04f886135091
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: suzhihan.eu.org
+  network: ws
+  ws-opts:
+    path: /roewesu
+    headers:
+      Host: suzhihan.eu.org
+- name: 🌐 CF-03-vmess
+  type: vmess
+  server: 172.67.190.164
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: guanwang.awsno.com
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+- name: 🇭🇰 HK-03-vmess
+  type: vmess
+  server: nycqg19zkwacpm1b.v.3dns.vip
+  port: 443
+  uuid: f23bb427c1f94373876c2f43e9f790f3
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: nycqg19zkwacpm1b.v.3dns.vip
+  network: ws
+  ws-opts:
+    path: /ws-vmess
+    headers:
+      Host: nycqg19zkwacpm1b.v.3dns.vip
+- name: 🌐 CF-04-trojan
+  type: trojan
+  server: 172.67.204.84
+  port: 443
+  password: qj1Dz1CJmFQRhWr1SP80aA
+  udp: true
+  sni: cdn-21.gsmxreality.com
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 443trojan
+- name: 🌐 CF-05-vmess
+  type: vmess
+  server: 188.114.97.1
+  port: 443
+  uuid: ba1116e2-8c2f-4e3d-8e50-c954360cf970
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: www.windowssearchtools.com
+  network: ws
+  ws-opts:
+    path: /truth
+    headers:
+      Host: www.windowssearchtools.com
+- name: 🌐 CF-06-vmess
+  type: vmess
+  server: 172.64.229.21
+  port: 443
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: vmess.lbw666.dpdns.org
+  network: ws
+  ws-opts:
+    path: /ws
+- name: 🌐 CF-07-vmess
+  type: vmess
+  server: 188.114.97.6
+  port: 443
+  uuid: e70a5b70-f63c-4450-af8b-94990cdf80c0
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: www.gptcloudai.com
+  network: ws
+  ws-opts:
+    path: /truth
+    headers:
+      Host: www.gptcloudai.com
+- name: 🌐 CF-08-vmess
+  type: vmess
+  server: 104.21.15.251
+  port: 443
+  uuid: ba1116e2-8c2f-4e3d-8e50-c954360cf970
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: www.windowssearchtools.com
+  network: ws
+  ws-opts:
+    path: /truth
+    headers:
+      Host: www.windowssearchtools.com
+- name: 🌐 CF-09-vmess
+  type: vmess
+  server: 104.20.77.131
+  port: 443
+  uuid: 91a4ed1f-f693-4685-a6be-f0981d6f2613
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: rockp.blanku.me
+  network: ws
+  ws-opts:
+    path: /wss28885
+    headers:
+      Host: tree.blanku.me
+- name: 🌐 CF-10-vmess
+  type: vmess
+  server: 104.21.7.133
+  port: 443
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: vmess.lbw666.dpdns.org
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🌐 CF-11-vmess
+  type: vmess
+  server: 172.67.153.127
+  port: 443
+  uuid: 80be2deb-3b27-4775-9bd1-7f2a2b9c261b
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: www.windowsmsidownloads.com
+  network: ws
+  ws-opts:
+    path: /truth
+    headers:
+      Host: www.windowsmsidownloads.com
+- name: 🌐 CF-12-vmess
+  type: vmess
+  server: mute-math-d64e.0e503992ad7026.WOrKERs.deV
+  port: 443
+  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: mute-math-d64e.0e503992ad7026.woRKERS.DeV
+  network: ws
+  ws-opts:
+    path: /aveiror.com:443/linkvws
+    headers:
+      Host: mute-math-d64e.0e503992ad7026.woRKERS.DeV
+- name: 🌐 CF-13-vmess
+  type: vmess
+  server: 104.21.3.99
+  port: 443
+  uuid: 80be2deb-3b27-4775-9bd1-7f2a2b9c261b
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: www.windowsmsidownloads.com
+  network: ws
+  ws-opts:
+    path: /truth
+    headers:
+      Host: www.windowsmsidownloads.com
+- name: 🌐 CF-14-vmess
+  type: vmess
+  server: 104.18.42.163
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: guanwang.awsno.com
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+- name: 🌐 CF-15-vmess
+  type: vmess
+  server: 141.101.114.100
+  port: 443
+  uuid: 267a9f38-40d8-4ed6-ab58-cafc67e9c933
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: lg1.cfcdn2.xyz
+  network: ws
+  ws-opts:
+    path: /VHONOFZ3
+    headers:
+      Host: lg1.cfcdn2.xyz
+- name: 🌐 CF-16-vmess
+  type: vmess
+  server: 141.101.114.120
+  port: 443
+  uuid: 5f64fa65-7b14-49c5-954d-aa15c6bfcacd
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: clash6.ssr-free.xyz
+  network: ws
+  ws-opts:
+    path: /dongtaiwang.com
+    headers:
+      Host: clash6.ssr-free.xyz
+- name: 🌐 CF-17-vmess
+  type: vmess
+  server: 141.101.114.150
+  port: 443
+  uuid: 5f64fa65-7b14-49c5-954d-aa15c6bfcacd
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: clash6.ssr-free.xyz
+  network: ws
+  ws-opts:
+    path: /dongtaiwang.com
+    headers:
+      Host: clash6.ssr-free.xyz
+- name: 🌐 CF-18-vmess
+  type: vmess
+  server: 172.66.43.1
+  port: 443
+  uuid: 81d93f62-15a2-4994-adb9-0b5d906aac7e
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: 38.72img.xyz
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 38.72img.xyz
+- name: 🌐 CF-19-vmess
+  type: vmess
+  server: 198.41.203.6
+  port: 443
+  uuid: f33957e8-372e-4fba-99ed-f4db32cce9e5
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: fr2.cfcdn4.xyz
+  network: ws
+  ws-opts:
+    path: /ray
+    headers:
+      Host: fr2.cfcdn4.xyz
+- name: 🌐 CF-20-vmess
+  type: vmess
+  server: 141.101.115.121
+  port: 443
+  uuid: 91646f9a-b4e9-4aca-bfe3-8892b3e58fe7
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: lg30.cfcdn3.xyz
+  network: ws
+  ws-opts:
+    path: /ray
+    headers:
+      Host: lg30.cfcdn3.xyz
+- name: 🌐 CF-21-vmess
+  type: vmess
+  server: 172.67.125.28
+  port: 443
+  uuid: 81d93f62-15a2-4994-adb9-0b5d906aac7e
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: 38.72img.xyz
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 38.72img.xyz
+- name: 🌐 CF-22-vmess
+  type: vmess
+  server: 198.41.212.145
+  port: 443
+  uuid: 33aa57df-1c93-4318-9fce-e850437ee781
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: lg1.cfcdn3.xyz
+  network: ws
+  ws-opts:
+    path: /dongtaiwang.com
+    headers:
+      Host: lg1.cfcdn3.xyz
+- name: 🌐 CF-23-vmess
+  type: vmess
+  server: 141.101.115.133
+  port: 443
+  uuid: fcfaec91-6096-44d8-956c-7868d9e874b1
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: lg1.cfcdn1.xyz
+  network: ws
+  ws-opts:
+    path: /ray
+    headers:
+      Host: lg1.cfcdn1.xyz
+- name: 🌐 CF-24-vmess
+  type: vmess
+  server: 141.101.115.111
+  port: 443
+  uuid: f33957e8-372e-4fba-99ed-f4db32cce9e5
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: fr2.cfcdn4.xyz
+  network: ws
+  ws-opts:
+    path: /ray
+    headers:
+      Host: fr2.cfcdn4.xyz
+- name: 🌐 CF-25-vmess
+  type: vmess
+  server: 172.64.150.170
+  port: 443
+  uuid: 65218fe8-d9c2-4e07-95bb-cb6e379a440b
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: 001frg.pages.dev
+  network: ws
+  ws-opts:
+    path: /65218fe8-d9c2-4e07-95bb-cb6e379a440b-vm
+    headers:
+      Host: 001frg.pages.dev
+- name: 🌐 CF-26-vmess
+  type: vmess
+  server: 188.114.99.9
+  port: 443
+  uuid: 40d496a6-ceeb-4096-baeb-4cc52b205621
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: lg1.trump2023.us
+  network: ws
+  ws-opts:
+    path: /ECTCJ0DF
+    headers:
+      Host: lg1.trump2023.us
+- name: 🌐 CF-27-vless
+  type: vless
+  server: 104.21.36.57
+  port: 443
+  uuid: 0cc731b9-0375-4590-aeaa-7e2611a149fe
+  udp: true
+  tls: true
+  servername: black.fullmargintraders.com
+  network: ws
+  ws-opts:
+    path: /wsv/0cc731b9-0375-4590-aeaa-7e2611a149fe
+    headers:
+      Host: black.fullmargintraders.com
+- name: 🌐 CF-28-vless
+  type: vless
+  server: 104.18.35.85
+  port: 443
+  uuid: 060a8fe8-7175-4ded-94a5-d9808bc645b6
+  udp: true
+  tls: true
+  servername: cf.vless.sandesh.fr
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: cf.vless.sandesh.fr
+- name: 🌐 CF-29-vless
+  type: vless
+  server: 104.18.191.129
+  port: 443
+  uuid: 50414e45-4c5f-5a45-5553-3bd904ab65c3
+  udp: true
+  tls: true
+  servername: rkzadgenuejs.s3zsqye5uyps.workers.dev
+  client-fingerprint: unsafe
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/3bd904ab65c3/loc-0
+    headers:
+      Host: rkzadgenuejs.s3zsqye5uyps.workers.dev
+- name: 🌐 CF-30-vmess
+  type: vmess
+  server: mci-maznet.ddns.net
+  port: 443
+  uuid: 73fa018c-4a55-408d-b7c4-7811490b3731
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: telegram.maznet.cfd
+  network: grpc
+  grpc-opts:
+    grpc-service-name: '@Maznet--@Maznet--@Maznet--@Maznet--@Maznet--@Maznet--@Maznet--@Maznet--@Maznet--@Maznet'
+- name: 🌐 CF-31-vless
+  type: vless
+  server: ipw.gfdv54cvghhgfhgj-njhgj64.info
+  port: 443
+  uuid: e999db7a-1b17-4da6-bc37-c9fa24af2e93
+  udp: true
+  tls: true
+  servername: M84tG1gGw0.SoLeNtRaA.iNfO
+  alpn:
+  - h3
+  - h2
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: M84tG1gGw0.SoLeNtRaA.iNfO
+- name: 🇸🇬 SG-P001-vless
+  type: vless
+  server: 104.18.109.147
+  port: 2052
+  uuid: c29d39bd-92a4-45db-bb61-56013998617c
+  udp: true
+  network: ws
+  ws-opts:
+    path: /Telegram-XV2ry2?ed=2048
+    headers:
+      Host: www.speedtest.net.www.1google.com.bing.com.visa.com.tls.xv98.ip-ddns.com
+- name: 🇰🇷 KR-P001-vless
+  type: vless
+  server: 152.69.226.63
+  port: 25555
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇸🇬 SG-P002-vless
+  type: vless
+  server: 104.26.13.31
+  port: 8080
+  uuid: 3e06b1db-2efb-446e-ba2d-68850dfd2f9d
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: bdfba-cool-tree-b580.v8fz4kbv.workers.dev
+- name: 🇸🇬 SG-P003-vless
+  type: vless
+  server: specialforces.asia
+  port: 443
+  uuid: ced310d4-b55a-484a-a048-7d5151347c55
+  udp: true
+  tls: true
+  servername: m.zoom.us
+  alpn:
+  - h2
+  client-fingerprint: chrome
+- name: 🇸🇬 SG-P006-vless
+  type: vless
+  server: 217.142.185.237
+  port: 2053
+  uuid: 5c03c190-b7e7-40ee-bdff-df71a1be8e29
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 217.142.185.237
+- name: 🇸🇬 SG-P008-vless
+  type: vless
+  server: 213.35.126.38
+  port: 443
+  uuid: 9744a73b-359d-4524-818d-0935f015692c
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 213.35.126.38
+- name: 🇭🇰 HK-P001-ss
+  type: ss
+  server: 151.247.44.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇯🇵 JP-P001-ss
+  type: ss
+  server: 8.211.174.60
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP-P002-ss
+  type: ss
+  server: 8.209.245.25
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP-P003-ss
+  type: ss
+  server: 8.216.16.102
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP-P004-ss
+  type: ss
+  server: 8.216.9.151
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP-P005-ss
+  type: ss
+  server: 8.216.18.167
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP-P006-ss
+  type: ss
+  server: 8.216.14.14
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP-P007-ss
+  type: ss
+  server: 8.216.17.52
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP-P008-ss
+  type: ss
+  server: 8.216.9.154
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP-P009-ss
+  type: ss
+  server: 8.216.9.42
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP-P010-ss
+  type: ss
+  server: 8.216.15.30
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP-P011-ss
+  type: ss
+  server: 8.216.6.19
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP-P012-ss
+  type: ss
+  server: 8.211.130.59
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP-P013-ss
+  type: ss
+  server: 8.216.6.223
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP-P014-ss
+  type: ss
+  server: 47.74.17.125
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP-P015-ss
+  type: ss
+  server: 8.216.9.217
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP-P016-ss
+  type: ss
+  server: 47.74.18.249
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP-P017-ss
+  type: ss
+  server: 8.209.221.90
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP-P018-ss
+  type: ss
+  server: 8.209.253.213
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP-P019-ss
+  type: ss
+  server: 8.209.236.2
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇰🇷 KR-P002-ss
+  type: ss
+  server: 115.161.136.145
+  port: 10099
+  cipher: chacha20-ietf-poly1305
+  password: '12242'
+  udp: true
+- name: 🇸🇬 SG-P009-ss
+  type: ss
+  server: 91.124.168.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇸🇬 SG-P010-ss
+  type: ss
+  server: 158.173.142.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇸🇬 SG-P011-ss
+  type: ss
+  server: 149.88.106.74
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇸🇬 SG-P012-ss
+  type: ss
+  server: 149.88.107.74
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇸🇬 SG-P013-ss
+  type: ss
+  server: 149.88.107.47
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇭🇰 HK-P002-trojan
+  type: trojan
+  server: 152.175.12.244
+  port: 55619
+  password: eadc39f6-48cf-4f35-b786-7d8606bb01a8
+  udp: true
+  sni: www.biliimg.com
+  skip-cert-verify: true
+- name: 🇯🇵 JP-P020-vless
+  type: vless
+  server: 139.162.91.182
+  port: 443
+  uuid: b4ec7f6b-b41e-4018-9f76-19204e138db9
+  udp: true
+  tls: true
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /wsflow=
+    headers:
+      Host: itunes.apple.com
+- name: 🇯🇵 JP-P021-vless
+  type: vless
+  server: 45.63.127.213
+  port: 443
+  uuid: 73b158d1-ee95-4970-ab37-aa2609612e9f
+  udp: true
+  tls: true
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /wsflow=
+    headers:
+      Host: itunes.apple.com
+- name: 🇭🇰 HK-P003-vless
+  type: vless
+  server: hk-2.fzvip1.com
+  port: 24131
+  uuid: bd596c57-76fe-4da7-8832-4fa46c67d02d
+  udp: true
+  tls: true
+  servername: www.lamer.com.hk
+  client-fingerprint: chrome
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+- name: 🇯🇵 JP-P022-vless
+  type: vless
+  server: 107.148.1.50
+  port: 443
+  uuid: e44d8223-c60d-46bc-a883-582d46c10901
+  udp: true
+  tls: true
+  servername: www.17173.com
+  client-fingerprint: chrome
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+- name: 🇭🇰 HK-P004-vmess
+  type: vmess
+  server: gdp-permalink-miscellaneous-canal.trycloudflare.com
+  port: 443
+  uuid: 2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: gdp-permalink-miscellaneous-canal.trycloudflare.com
+  network: ws
+  ws-opts:
+    path: /2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea-vm
+    headers:
+      Host: gdp-permalink-miscellaneous-canal.trycloudflare.com
+- name: 🇭🇰 HK-P005-vless
+  type: vless
+  server: 202.85.53.7
+  port: 48826
+  uuid: c190fa36-269d-4de8-9a34-79125242f061
+  udp: true
+  network: ws
+  ws-opts:
+    path: /?ed=2560fp=chrome
+    headers:
+      Host: 202.85.53.7
+- name: 🇭🇰 HK-P006-vmess
+  type: vmess
+  server: 157.254.25.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇭🇰 HK-P007-vless
+  type: vless
+  server: 8.217.1.203
+  port: 8443
+  uuid: 8b17beac-b143-447d-aa68-14cbb121a602
+  udp: true
+  tls: true
+  servername: www.apple.com
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+- name: 🇭🇰 HK-P008-vmess
+  type: vmess
+  server: 157.254.25.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇯🇵 JP-P023-vless
+  type: vless
+  server: 139.162.91.137
+  port: 443
+  uuid: 5e6575a1-459c-4077-ac3d-92dea966ad7c
+  udp: true
+  tls: true
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /wsflow=
+    headers:
+      Host: itunes.apple.com
+- name: 🇰🇷 KR-P003-vless
+  type: vless
+  server: 107.149.126.46
+  port: 443
+  uuid: c5b9a993-f3f2-422d-a98c-eee34a9ed187
+  udp: true
+  tls: true
+  servername: www.17173.com
+  client-fingerprint: chrome
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+- name: 🇯🇵 JP-P024-vless
+  type: vless
+  server: 172.105.239.77
+  port: 443
+  uuid: 0afbb9b0-ecec-4ff2-b083-00b322a50b58
+  udp: true
+  tls: true
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /wsflow=
+    headers:
+      Host: itunes.apple.com
+- name: 🇸🇬 SG-P015-vless
+  type: vless
+  server: 107.149.188.183
+  port: 443
+  uuid: b1524e4c-fe0a-4e76-a07a-bfd8f76b839e
+  udp: true
+  tls: true
+  servername: www.17173.com
+  client-fingerprint: chrome
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+- name: 🇯🇵 JP-P025-trojan
+  type: trojan
+  server: sclass-c2.catcat321.com
+  port: 20003
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  udp: true
+  sni: hk.catxstar.com
+- name: 🇭🇰 HK-P009-hysteria2
+  type: hysteria2
+  server: 45.196.221.231
+  port: 52891
+  password: 2c366360-0333-4738-9423-6d5b378e3594
+  sni: iosapps.itunes.apple.com
+  skip-cert-verify: true
+- name: 🇭🇰 HK-P010-hysteria2
+  type: hysteria2
+  server: 45.196.221.231
+  port: 51463
+  password: 2c366360-0333-4738-9423-6d5b378e3594
+  sni: iosapps.itunes.apple.com
+  skip-cert-verify: true
+- name: 🇭🇰 HK-P011-hysteria2
+  type: hysteria2
+  server: 45.196.221.231
+  port: 50568
+  password: 2c366360-0333-4738-9423-6d5b378e3594
+  sni: iosapps.itunes.apple.com
+  skip-cert-verify: true
+- name: 🇭🇰 HK-P012-vless
+  type: vless
+  server: 152.175.6.229
+  port: 31884
+  uuid: e9a8144e-5237-488a-afb1-9ca3d8d54c80
+  udp: true
+  tls: true
+  servername: hk010.zestapp778.com
+  client-fingerprint: chrome
+- name: 🇸🇬 SG-P016-vless
+  type: vless
+  server: 43.163.112.174
+  port: 443
+  uuid: 0dedd47d-47b9-4ed1-9c9f-cbeecad57a68
+  udp: true
+  tls: true
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: mXQudYHNu0pebcdk1_qn-UgcmwhjaV7y9UrYu3HX7Rg
+    short-id: 0123456789abcdef
+  flow: xtls-rprx-vision
+- name: 🇸🇬 SG-P017-vmess
+  type: vmess
+  server: 2001:bc8:32d7:225::3
+  port: 55009
+  uuid: cd80d0a4-a8ef-4492-b956-da82a6cecaf9
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /0zNW56sF
+    headers:
+      Host: 2001:bc8:32d7:225::3
+- name: 🇰🇷 KR-P004-vmess
+  type: vmess
+  server: dp8yk.xiaoyan.io
+  port: 16616
+  uuid: 904f0569-8695-466f-97cf-0de2face1b46
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: f9309cc88637c26f552a1a64fb311cae.mobgslb.tbcache.com
+- name: 🇭🇰 HK-P013-trojan
+  type: trojan
+  server: sclass-00.catcat321.com
+  port: 20103
+  password: d9064589-74af-432a-9390-5d8a9da281bf
+  udp: true
+  sni: hk.catxstar.com
+  skip-cert-verify: true
+- name: 🇯🇵 JP-P027-ss
+  type: ss
+  server: 47.91.15.175
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇭🇰 HK-P014-vmess
+  type: vmess
+  server: songs-assume-slide-explain.trycloudflare.com
+  port: 443
+  uuid: 2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: songs-assume-slide-explain.trycloudflare.com
+  network: ws
+  ws-opts:
+    path: /2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea-vm
+    headers:
+      Host: songs-assume-slide-explain.trycloudflare.com
+- name: 🇭🇰 HK-P015-vmess
+  type: vmess
+  server: 47.83.18.10
+  port: 36968
+  uuid: 176bf1dd-647f-4c09-892e-5f9223dc8617
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /arki?ed=2048
+- name: 🇭🇰 HK-P018-vmess
+  type: vmess
+  server: 8.210.140.23
+  port: 54809
+  uuid: fde73daf-cc67-42f3-9935-35b132b01abd
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /arki?ed=2048
+- name: 🇭🇰 HK-P019-vmess
+  type: vmess
+  server: 47.244.120.197
+  port: 23026
+  uuid: b9de1bc9-baa7-41ac-86f7-ccd59695cb21
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /arki
+    headers:
+      Host: 47.244.120.197
+- name: 🇭🇰 HK-P020-vmess
+  type: vmess
+  server: 47.76.102.39
+  port: 443
+  uuid: f23bb427c1f94373876c2f43e9f790f3
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: ex1ogt73nzpqkac2.v.3dns.vip
+  network: ws
+  ws-opts:
+    path: /ws-vmess
+    headers:
+      Host: ex1ogt73nzpqkac2.v.3dns.vip
+- name: 🇭🇰 HK-P021-vmess
+  type: vmess
+  server: 89.223.95.77
+  port: 22324
+  uuid: 04621bae-ab36-11ec-b909-0242ac120002
+  alterId: 0
+  cipher: auto
+  udp: true
+- name: 🇯🇵 JP-P028-ss
+  type: ss
+  server: 163.8.44.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇯🇵 JP-P029-ss
+  type: ss
+  server: 82.47.148.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇯🇵 JP-P030-ss
+  type: ss
+  server: 82.47.148.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇯🇵 JP-P031-ss
+  type: ss
+  server: 82.47.148.27
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇯🇵 JP-P032-ss
+  type: ss
+  server: 149.88.103.207
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇸🇬 SG-P018-ss
+  type: ss
+  server: 158.173.142.209
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇸🇬 SG-P019-ss
+  type: ss
+  server: 149.88.106.73
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇯🇵 JP-P033-ss
+  type: ss
+  server: 163.8.44.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇭🇰 HK-P022-vmess
+  type: vmess
+  server: 156.245.232.239
+  port: 35043
+  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇰🇷 KR-P005-vmess
+  type: vmess
+  server: 146.56.162.25
+  port: 443
+  uuid: 91646f9a-b4e9-4aca-bfe3-8892b3e58fe7
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: lg30.cfcdn3.xyz
+  network: ws
+  ws-opts:
+    path: /ray
+    headers:
+      Host: lg30.cfcdn3.xyz
+- name: 🇰🇷 KR-P006-vmess
+  type: vmess
+  server: 130.162.141.104
+  port: 443
+  uuid: 6093eefb-7ab6-41df-aba0-d5fa58147e10
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  network: ws
+  ws-opts:
+    path: /reffs7y26g0ua
+- name: 🇯🇵 JP-P034-vmess
+  type: vmess
+  server: 152.70.103.195
+  port: 37206
+  uuid: ff3fd078-99b5-46b6-8cd5-d48ff271719a
+  alterId: 64
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 152.70.103.195
+- name: 🇯🇵 JP-P035-vmess
+  type: vmess
+  server: 138.2.52.176
+  port: 24429
+  uuid: 8d5ca59e-8e3e-4a10-e023-53cfcd87a72b
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 138.2.52.176
+- name: 🇸🇬 SG-P020-vmess
+  type: vmess
+  server: 174.138.25.187
+  port: 8880
+  uuid: a5c804aa-8a4d-4fd2-97a1-4f0cc1384953
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /hkaa0
+- name: 🇸🇬 SG-P021-vmess
+  type: vmess
+  server: 104.248.148.147
+  port: 21888
+  uuid: ae7486f9-d7b7-4f26-97a0-dc5b093dfa89
+  alterId: 1
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 104.248.148.147
+- name: 🇰🇷 KR-P007-vmess
+  type: vmess
+  server: 54.180.96.67
+  port: 8888
+  uuid: ae7486f9-d7b7-4f26-97a0-dc5b093dfa89
+  alterId: 1
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 54.180.96.67
+- name: 🇸🇬 SG-P022-vmess
+  type: vmess
+  server: 139.99.61.53
+  port: 80
+  uuid: ce3868a4-e2ca-4a6f-8731-e7e88d098886
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 139.99.61.53
+- name: 🇸🇬 SG-P023-vmess
+  type: vmess
+  server: 139.99.61.154
+  port: 80
+  uuid: 932a1f0d-f5ce-418d-8560-c88f53c534b9
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /vmess
+    headers:
+      Host: 139.99.61.154
+- name: 🇸🇬 SG-P024-vmess
+  type: vmess
+  server: 15.235.202.196
+  port: 80
+  uuid: 66f7af16-9d20-4df2-9849-0f65a8bb5527
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 15.235.202.196
+- name: 🇭🇰 HK-P023-vmess
+  type: vmess
+  server: 104.208.96.44
+  port: 80
+  uuid: 80e94af6-e42a-4dbc-8f4b-c5f99bf97d3d
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /zh-cn/download
+- name: 🇰🇷 KR-P008-trojan
+  type: trojan
+  server: 138.2.113.248
+  port: 443
+  password: 9c822f05-cfdc-479a-9534-60f3d4127435
+  udp: true
+- name: 🇯🇵 JP-P036-trojan
+  type: trojan
+  server: 168.138.44.176
+  port: 443
+  password: 8d2d5953-d649-4034-94f2-72f2df2623da
+  udp: true
+- name: 🇯🇵 JP-P037-vmess
+  type: vmess
+  server: 139.162.117.173
+  port: 443
+  uuid: 927094d3-d678-4763-8591-e240d0bcae87
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  network: ws
+  ws-opts:
+    path: /chat
+- name: 🇸🇬 SG-P025-vmess
+  type: vmess
+  server: 139.180.211.152
+  port: 18063
+  uuid: 0d4f647b-0d96-4820-9de8-0186156185dd
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /Dialog Zoom
+    headers:
+      Host: m.zoom.us
+- name: 🇸🇬 SG-P026-vmess
+  type: vmess
+  server: 139.180.211.152
+  port: 16737
+  uuid: 1458e38c-9f71-4c3c-aa70-aaccda6789dd
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: m.twitter.com
+- name: 🇰🇷 KR-P009-vmess
+  type: vmess
+  server: 43.201.253.222
+  port: 26540
+  uuid: c841c903-7657-41f7-bf55-b41dd9456179
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /c841c903-7657-41f7-bf55-b41dd9456179
+    headers:
+      Host: 43.201.253.222
+- name: 🇰🇷 KR-P010-vmess
+  type: vmess
+  server: 43.201.103.12
+  port: 29930
+  uuid: f46b2e2a-e02c-437a-833c-023410840a80
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /f46b2e2a-e02c-437a-833c-023410840a80
+    headers:
+      Host: 43.201.103.12
+- name: 🇰🇷 KR-P011-vmess
+  type: vmess
+  server: 92.223.61.25
+  port: 80
+  uuid: 22aa72b1-605b-4807-8a81-fb414cbb409c
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: mizban888.servecounterstrike.com
+- name: 🇯🇵 JP-P038-vmess
+  type: vmess
+  server: 109.123.230.157
+  port: 80
+  uuid: 59517e0b-ae1c-41d3-9c44-c44cea6f7546
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /takeshi.wiki
+    headers:
+      Host: internet.life.com.by
+- name: 🇰🇷 KR-P012-ss
+  type: ss
+  server: 13.209.12.182
+  port: 8443
+  cipher: chacha20-ietf-poly1305
+  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
+  udp: true
+- name: 🇸🇬 SG-P027-vmess
+  type: vmess
+  server: 139.99.61.154
+  port: 80
+  uuid: 6a620223-84f8-40f4-b6ba-ed6abfe4e4f2
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /vmess
+- name: 🇸🇬 SG-P028-ss
+  type: ss
+  server: 13.215.173.2
+  port: 443
+  cipher: aes-256-cfb
+  password: amazonskr05
+  udp: true
+- name: 🇯🇵 JP-P039-ss
+  type: ss
+  server: 43.207.68.169
+  port: 443
+  cipher: aes-256-cfb
+  password: amazonskr05
+  udp: true
+- name: 🇯🇵 JP-P040-ss
+  type: ss
+  server: 43.207.1.14
+  port: 443
+  cipher: aes-256-cfb
+  password: amazonskr05
+  udp: true
+- name: 🇯🇵 JP-P041-ss
+  type: ss
+  server: 43.206.221.164
+  port: 443
+  cipher: aes-256-cfb
+  password: amazonskr05
+  udp: true
+- name: 🇰🇷 KR-P013-ss
+  type: ss
+  server: 43.200.245.35
+  port: 443
+  cipher: aes-256-cfb
+  password: amazonskr05
+  udp: true
+- name: 🇸🇬 SG-P029-vmess
+  type: vmess
+  server: 15.235.192.196
+  port: 80
+  uuid: 3701ded3-09ba-4154-970d-a9f4a090a382
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /vmess
+- name: 🇸🇬 SG-P030-vmess
+  type: vmess
+  server: 129.150.44.64
+  port: 46075
+  uuid: da257e73-f02b-45ab-9916-7baf154c47a3
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /jhndsmlanj11223
+- name: 🇸🇬 SG-P031-trojan
+  type: trojan
+  server: 168.138.189.17
+  port: 28443
+  password: 750a29bf-0a40-437f-b120-38de74ae7eaf
+  udp: true
+- name: 🇭🇰 HK-P024-ss
+  type: ss
+  server: 148.66.56.99
+  port: 802
+  cipher: chacha20-ietf-poly1305
+  password: G!yBwPWH3Vao
+  udp: true
+- name: 🇯🇵 JP-P042-trojan
+  type: trojan
+  server: trs09.bolab.net
+  port: 443
+  password: 7a566d21dfcd0f12490275fd3dd3cfc4
+  udp: true
+- name: 🇭🇰 HK-P025-ss
+  type: ss
+  server: 148.66.56.99
+  port: 800
+  cipher: chacha20-ietf-poly1305
+  password: G!yBwPWH3Vao
+  udp: true
+- name: 🇯🇵 JP-P043-trojan
+  type: trojan
+  server: 138.2.45.243
+  port: 443
+  password: c19d1432-8b3e-4818-8837-3d160cf65908
+  udp: true
+- name: 🇭🇰 HK-P026-ss
+  type: ss
+  server: 148.66.56.99
+  port: 804
+  cipher: chacha20-ietf-poly1305
+  password: G!yBwPWH3Vao
+  udp: true
+- name: 🇸🇬 SG-P032-ss
+  type: ss
+  server: 13.229.105.31
+  port: 443
+  cipher: aes-256-cfb
+  password: amazonskr05
+  udp: true
+- name: 🇰🇷 KR-P014-trojan
+  type: trojan
+  server: official.seoulcitygovernment.com.ua
+  port: 8443
+  password: 96983eb4-c8f1-316e-ab00-500014ed3d8b
+  udp: true
+- name: 🇭🇰 HK-P027-ss
+  type: ss
+  server: 148.66.56.99
+  port: 807
+  cipher: chacha20-ietf-poly1305
+  password: G!yBwPWH3Vao
+  udp: true
+- name: 🇯🇵 JP-P044-trojan
+  type: trojan
+  server: official.tokyometropolis.odesa.ua
+  port: 2053
+  password: 96983eb4-c8f1-316e-ab00-500014ed3d8b
+  udp: true
+- name: 🇭🇰 HK-P028-ss
+  type: ss
+  server: 148.66.56.99
+  port: 806
+  cipher: chacha20-ietf-poly1305
+  password: G!yBwPWH3Vao
+  udp: true
+- name: 🇯🇵 JP-P045-vmess
+  type: vmess
+  server: 153.122.173.53
+  port: 32407
+  uuid: 26c5fdc7-b3be-3482-9a45-d97b958a889a
+  alterId: 2
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /v2ray
+- name: 🇭🇰 HK-P029-ss
+  type: ss
+  server: 148.66.56.99
+  port: 808
+  cipher: chacha20-ietf-poly1305
+  password: G!yBwPWH3Vao
+  udp: true
+- name: 🇯🇵 JP-P046-trojan
+  type: trojan
+  server: 49.212.221.47
+  port: 2053
+  password: 96983eb4-c8f1-316e-ab00-500014ed3d8b
+  udp: true
+- name: 🇯🇵 JP-P047-trojan
+  type: trojan
+  server: 155.248.172.87
+  port: 28443
+  password: 750a29bf-0a40-437f-b120-38de74ae7eaf
+  udp: true
+- name: 🇰🇷 KR-P015-trojan
+  type: trojan
+  server: 138.2.113.84
+  port: 443
+  password: b291d129-ee55-4801-a9b8-b5316e5c37b7
+  udp: true
+- name: 🇰🇷 KR-P016-trojan
+  type: trojan
+  server: 138.2.115.240
+  port: 443
+  password: 3a2c0c6c-9ee5-c05f-c951-fcd73831983e
+  udp: true
+- name: 🇭🇰 HK-P030-ss
+  type: ss
+  server: 148.66.56.99
+  port: 805
+  cipher: chacha20-ietf-poly1305
+  password: G!yBwPWH3Vao
+  udp: true
+- name: 🇯🇵 JP-P048-trojan
+  type: trojan
+  server: trs16.bolab.net
+  port: 22
+  password: 40c89b10235c40321e7a3cef82b53a03
+  udp: true
+- name: 🇸🇬 SG-P033-ss
+  type: ss
+  server: 3.0.148.195
+  port: 443
+  cipher: aes-256-cfb
+  password: amazonskr05
+  udp: true
+- name: 🇯🇵 JP-P049-trojan
+  type: trojan
+  server: trs17.bolab.net
+  port: 22
+  password: 40c89b10235c40321e7a3cef82b53a03
+  udp: true
+- name: 🇯🇵 JP-P050-trojan
+  type: trojan
+  server: 168.138.43.89
+  port: 443
+  password: d06a3f01-1ff0-4792-9b8e-a5a604bc74a2
+  udp: true
+- name: 🇰🇷 KR-P017-ss
+  type: ss
+  server: 43.201.59.8
+  port: 443
+  cipher: aes-256-cfb
+  password: amazonskr05
+  udp: true
+- name: 🇯🇵 JP-P051-ss
+  type: ss
+  server: 43.206.219.140
+  port: 443
+  cipher: aes-256-cfb
+  password: amazonskr05
+  udp: true
+- name: 🇸🇬 SG-P034-vmess
+  type: vmess
+  server: 202.79.171.157
+  port: 443
+  uuid: fb3583a3-7717-4fe5-9146-3301861f9f41
+  alterId: 64
+  cipher: auto
+  udp: true
+  tls: true
+  network: ws
+  ws-opts:
+    path: /path/243535322906
+- name: 🇭🇰 HK-P031-ss
+  type: ss
+  server: 148.66.56.99
+  port: 801
+  cipher: chacha20-ietf-poly1305
+  password: G!yBwPWH3Vao
+  udp: true
+- name: 🇭🇰 HK-P032-ss
+  type: ss
+  server: 148.66.56.99
+  port: 810
+  cipher: chacha20-ietf-poly1305
+  password: G!yBwPWH3Vao
+  udp: true
+- name: 🇯🇵 JP-P052-trojan
+  type: trojan
+  server: official.tokyometropolis.kherson.ua
+  port: 2053
+  password: 96983eb4-c8f1-316e-ab00-500014ed3d8b
+  udp: true
+- name: 🇯🇵 JP-P053-trojan
+  type: trojan
+  server: 133.167.100.203
+  port: 2053
+  password: 96983eb4-c8f1-316e-ab00-500014ed3d8b
+  udp: true
+- name: 🇯🇵 JP-P054-trojan
+  type: trojan
+  server: official.tokyometropolis.kharkov.ua
+  port: 2053
+  password: 96983eb4-c8f1-316e-ab00-500014ed3d8b
+  udp: true
+- name: 🇭🇰 HK-P033-ss
+  type: ss
+  server: 148.66.56.99
+  port: 803
+  cipher: chacha20-ietf-poly1305
+  password: G!yBwPWH3Vao
+  udp: true
+- name: 🇭🇰 HK-P034-trojan
+  type: trojan
+  server: 45.11.104.94
+  port: 3389
+  password: d4e41ff772c7fd45
+  udp: true
+  sni: sbank.ir
+- name: 🇸🇬 SG-P035-ss
+  type: ss
+  server: 54.254.199.122
+  port: 443
+  cipher: aes-256-cfb
+  password: amazonskr05
+  udp: true
+- name: 🇯🇵 JP-P055-trojan
+  type: trojan
+  server: 160.16.145.107
+  port: 2053
+  password: 96983eb4-c8f1-316e-ab00-500014ed3d8b
+  udp: true
+- name: 🇰🇷 KR-P018-trojan
+  type: trojan
+  server: official.seoulcityhall.com.ua
+  port: 8443
+  password: 96983eb4-c8f1-316e-ab00-500014ed3d8b
+  udp: true
+- name: 🇯🇵 JP-P056-trojan
+  type: trojan
+  server: 150.230.217.213
+  port: 443
+  password: c09eb137-bf68-4658-84e0-102d94b74168
+  udp: true
+- name: 🇯🇵 JP-P057-trojan
+  type: trojan
+  server: official.tokyometropolis.ivano-frankivsk.ua
+  port: 2053
+  password: 96983eb4-c8f1-316e-ab00-500014ed3d8b
+  udp: true
+- name: 🇯🇵 JP-P058-ss
+  type: ss
+  server: 185.160.26.91
+  port: 1664
+  cipher: chacha20-ietf-poly1305
+  password: Xs9ORT4j65b8HreZrg0p
+  udp: true
+- name: 🇭🇰 HK-P035-vmess
+  type: vmess
+  server: 185.14.47.240
+  port: 2086
+  uuid: 7a8a19ec-94f5-4262-edbe-a308e1d0c66d
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /aries
+- name: 🇰🇷 KR-P019-trojan
+  type: trojan
+  server: 144.24.72.126
+  port: 443
+  password: 7118b5f4-0ea4-4c11-be7f-11471cb91e4a
+  udp: true
+- name: 🇭🇰 HK-P036-vmess
+  type: vmess
+  server: 188.116.22.171
+  port: 443
+  uuid: 4b0289b0-a363-4cb5-8ca0-f0e7f92d75f3
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  network: ws
+  ws-opts:
+    path: /vmess
+- name: 🇯🇵 JP-P059-trojan
+  type: trojan
+  server: official.tokyometropolis.kyiv.ua
+  port: 2053
+  password: 96983eb4-c8f1-316e-ab00-500014ed3d8b
+  udp: true
+- name: 🇰🇷 KR-P020-ss
+  type: ss
+  server: 43.201.47.102
+  port: 443
+  cipher: aes-256-cfb
+  password: amazonskr05
+  udp: true
+- name: 🇭🇰 HK-P037-ss
+  type: ss
+  server: 148.66.56.99
+  port: 812
+  cipher: chacha20-ietf-poly1305
+  password: G!yBwPWH3Vao
+  udp: true
+- name: 🇭🇰 HK-P038-ss
+  type: ss
+  server: 148.66.56.99
+  port: 811
+  cipher: chacha20-ietf-poly1305
+  password: G!yBwPWH3Vao
+  udp: true
+- name: 🇯🇵 JP-P060-trojan
+  type: trojan
+  server: official.tokyometropolis.chernigov.ua
+  port: 2053
+  password: 96983eb4-c8f1-316e-ab00-500014ed3d8b
+  udp: true
+- name: 🇯🇵 JP-P061-vmess
+  type: vmess
+  server: 138.2.49.230
+  port: 10021
+  uuid: a12e496e-f89a-434a-8011-108846f0e412
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇭🇰 HK-P039-trojan
+  type: trojan
+  server: 210.0.158.220
+  port: 28443
+  password: 750a29bf-0a40-437f-b120-38de74ae7eaf
+  udp: true
+- name: 🇰🇷 KR-P021-trojan
+  type: trojan
+  server: official.seoulcityhall.com.ua
+  port: 2053
+  password: 96983eb4-c8f1-316e-ab00-500014ed3d8b
+  udp: true
+- name: 🇯🇵 JP-P062-trojan
+  type: trojan
+  server: 150.230.96.103
+  port: 443
+  password: da777aae-defb-41d0-a183-2c27da2b4677
+  udp: true
+- name: 🇯🇵 JP-P063-trojan
+  type: trojan
+  server: trs12.bolab.net
+  port: 22
+  password: 40c89b10235c40321e7a3cef82b53a03
+  udp: true
+- name: 🇯🇵 JP-P064-trojan
+  type: trojan
+  server: official.tokyometropolis.odessa.ua
+  port: 2053
+  password: 96983eb4-c8f1-316e-ab00-500014ed3d8b
+  udp: true
+- name: 🇯🇵 JP-P065-trojan
+  type: trojan
+  server: official.tokyometropolis.kiev.ua
+  port: 2053
+  password: 96983eb4-c8f1-316e-ab00-500014ed3d8b
+  udp: true
+- name: 🇯🇵 JP-P066-trojan
+  type: trojan
+  server: 219.94.250.108
+  port: 2053
+  password: 96983eb4-c8f1-316e-ab00-500014ed3d8b
+  udp: true
+- name: 🇭🇰 HK-P040-ss
+  type: ss
+  server: 148.66.56.99
+  port: 809
+  cipher: chacha20-ietf-poly1305
+  password: G!yBwPWH3Vao
+  udp: true
+- name: 🇰🇷 KR-P022-trojan
+  type: trojan
+  server: 146.56.189.146
+  port: 443
+  password: f2117e99-9b6e-47fd-b0a9-634a0b15b998
+  udp: true
+- name: 🇸🇬 SG-P036-ss
+  type: ss
+  server: 13.215.174.243
+  port: 443
+  cipher: aes-256-cfb
+  password: amazonskr05
+  udp: true
+- name: 🇯🇵 JP-P067-trojan
+  type: trojan
+  server: 153.121.74.146
+  port: 2053
+  password: 96983eb4-c8f1-316e-ab00-500014ed3d8b
+  udp: true
+- name: 🇯🇵 JP-P068-trojan
+  type: trojan
+  server: 141.147.191.85
+  port: 28443
+  password: 750a29bf-0a40-437f-b120-38de74ae7eaf
+  udp: true
+- name: 🇸🇬 SG-P037-trojan
+  type: trojan
+  server: 139.162.45.139
+  port: 443
+  password: FLpONjB2Lb
+  udp: true
+- name: 🇭🇰 HK-P041-ss
+  type: ss
+  server: 148.66.56.98
+  port: 805
+  cipher: chacha20-ietf-poly1305
+  password: G!yBwPWH3Vao
+  udp: true
+- name: 🇭🇰 HK-P042-vmess
+  type: vmess
+  server: univstar-104-208-117-86.nip.io
+  port: 443
+  uuid: 328b2547-d141-4df4-a76e-4f1c2e361f5c
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: univstar-104-208-117-86.nip.io
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: univstar-104-208-117-86.nip.io
+- name: 🇸🇬 SG-P038-vmess
+  type: vmess
+  server: 8.219.58.58
+  port: 443
+  uuid: 91646f9a-b4e9-4aca-bfe3-8892b3e58fe7
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  network: ws
+  ws-opts:
+    path: /ray
+- name: 🇭🇰 HK-P043-trojan
+  type: trojan
+  server: oss-cn-guangzhou.westdatacloud.xyz
+  port: 20015
+  password: 8A613C3A-E24E-18C2-4B5E-CB104D83C88C
+  udp: true
+- name: 🇯🇵 JP-P069-trojan
+  type: trojan
+  server: trs12.bolab.net
+  port: 443
+  password: 14bdba6dede262387ebdebaa706e1c90
+  udp: true
+- name: 🇯🇵 JP-P070-vmess
+  type: vmess
+  server: 172.105.223.136
+  port: 443
+  uuid: 8964ea79-1422-460e-b6e2-a16e83a22aab
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: www.microsoft.com
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: www.microsoft.com
+- name: 🇭🇰 HK-P044-trojan
+  type: trojan
+  server: 20.187.85.198
+  port: 443
+  password: b26e31e5-eac1-45b0-9069-83830bd69521
+  udp: true
+  sni: hkt.iamnotagoodman.com
+- name: 🇭🇰 HK-P045-trojan
+  type: trojan
+  server: 104.208.100.101
+  port: 443
+  password: ceaea123-1b4b-469b-8358-bcd5f5529305
+  udp: true
+  sni: uk.liangyuandian.top
+- name: 🇯🇵 JP-P071-trojan
+  type: trojan
+  server: 106.180.225.69
+  port: 1443
+  password: 7x42LetRa0
+  udp: true
+- name: 🇯🇵 JP-P072-trojan
+  type: trojan
+  server: 132.226.5.246
+  port: 443
+  password: 4f7dc540-d244-4e64-af21-4b5bb300add3
+  udp: true
+  sni: www.tokyo2023.ga
+- name: 🇯🇵 JP-P073-trojan
+  type: trojan
+  server: 43.206.67.76
+  port: 36306
+  password: 1b5eff5a-f36b-4149-8001-7c8c0c4ed2eb
+  udp: true
+  sni: sunmoon02.abzoones.xyz
+- name: 🇯🇵 JP-P074-trojan
+  type: trojan
+  server: 150.230.201.192
+  port: 443
+  password: f42e1a2e-e650-44f4-8d17-bcb68663da18
+  udp: true
+  sni: www.seetheworldjp.ga
+- name: 🇰🇷 KR-P023-trojan
+  type: trojan
+  server: 150.230.249.20
+  port: 443
+  password: b5fc9fa9-796d-4185-a316-395ecac04a85
+  udp: true
+  sni: www.gomacau.gq
+- name: 🇯🇵 JP-P075-trojan
+  type: trojan
+  server: 15.168.28.231
+  port: 443
+  password: c51d3975-a40c-4a5b-929b-c8595ed87850
+  udp: true
+  sni: wel-usgt.optage.moe
+- name: 🇰🇷 KR-P024-vmess
+  type: vmess
+  server: 152.67.218.38
+  port: 443
+  uuid: b5e9480a-b7aa-40a4-f9a7-5299b5e363b4
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇯🇵 JP-P076-vmess
+  type: vmess
+  server: 152.69.193.245
+  port: 80
+  uuid: 6697776b-d009-413b-8708-822ee2e02515
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇸🇬 SG-P039-vmess
+  type: vmess
+  server: 103.253.26.134
+  port: 443
+  uuid: aba50dd4-5484-3b05-b14a-4661caf862d5
+  alterId: 4
+  cipher: auto
+  udp: true
+  tls: true
+  servername: eeh7iewe.com
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: eeh7iewe.com
+- name: 🇯🇵 JP-P077-vmess
+  type: vmess
+  server: 147.78.244.7
+  port: 443
+  uuid: c2907a9a-5024-41fd-be3c-30885585e3ef
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: virmach.qweasdzxc.gq
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: virmach.qweasdzxc.gq
+- name: 🇸🇬 SG-P040-vmess
+  type: vmess
+  server: 103.253.26.20
+  port: 443
+  uuid: aba50dd4-5484-3b05-b14a-4661caf862d5
+  alterId: 4
+  cipher: auto
+  udp: true
+  tls: true
+  servername: zecjk.com
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: zecjk.com
+- name: 🇸🇬 SG-P041-vmess
+  type: vmess
+  server: 8.214.33.158
+  port: 80
+  uuid: cb81e6ab-1d83-4ac1-f0ad-ae5c2a7c29ef
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇯🇵 JP-P078-vmess
+  type: vmess
+  server: 124.156.225.184
+  port: 443
+  uuid: 7a010436-7b4a-4e65-ade4-844ba074ad58
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: azjp.pengui.xyz
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: azjp.pengui.xyz
+- name: 🇭🇰 HK-P046-vmess
+  type: vmess
+  server: 20.239.179.251
+  port: 50045
+  uuid: 1617e875-e377-4e4f-85ef-dcf9e5e10df7
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇸🇬 SG-P042-vmess
+  type: vmess
+  server: 202.61.141.130
+  port: 443
+  uuid: aba50dd4-5484-3b05-b14a-4661caf862d5
+  alterId: 4
+  cipher: auto
+  udp: true
+  tls: true
+  servername: 202.61.141.130
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 202.61.141.130
+- name: 🇸🇬 SG-P043-vmess
+  type: vmess
+  server: 180.215.130.123
+  port: 46452
+  uuid: c5414fe0-018b-473a-aa3b-f210f2ba42f5
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇸🇬 SG-P044-vmess
+  type: vmess
+  server: 180.215.130.123
+  port: 11584
+  uuid: 181472ed-0bb7-43be-dccb-74aca2b33ed5
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 180.215.130.123
+- name: 🇰🇷 KR-P025-ss
+  type: ss
+  server: 3.36.118.190
+  port: 443
+  cipher: aes-256-cfb
+  password: amazonskr05
+  udp: true
+- name: 🇯🇵 JP-P079-ss
+  type: ss
+  server: 193.38.139.204
+  port: 806
+  cipher: chacha20-ietf-poly1305
+  password: G!yBwPWH3Vao
+  udp: true
+- name: 🇯🇵 JP-P080-ss
+  type: ss
+  server: 193.38.139.204
+  port: 809
+  cipher: chacha20-ietf-poly1305
+  password: G!yBwPWH3Vao
+  udp: true
+- name: 🇸🇬 SG-P045-vmess
+  type: vmess
+  server: 159.223.32.230
+  port: 8080
+  uuid: d019484c-2181-4d4a-a0fb-302a55351156
+  alterId: 4
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /cctv13/hd.m3u8
+- name: 🇸🇬 SG-P046-vmess
+  type: vmess
+  server: 159.223.94.156
+  port: 80
+  uuid: 533724ad-58ef-4147-88dc-9da523c15fc4
+  alterId: 64
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /anti13.zingfast.vn
+- name: 🇸🇬 SG-P047-ss
+  type: ss
+  server: 13.213.46.196
+  port: 443
+  cipher: aes-256-cfb
+  password: amazonskr05
+  udp: true
+- name: 🇯🇵 JP-P081-ss
+  type: ss
+  server: 54.199.83.239
+  port: 2333
+  cipher: aes-256-cfb
+  password: doub.io
+  udp: true
+- name: 🇸🇬 SG-P048-ss
+  type: ss
+  server: 54.251.168.143
+  port: 443
+  cipher: aes-256-cfb
+  password: amazonskr05
+  udp: true
+- name: 🇸🇬 SG-P049-trojan
+  type: trojan
+  server: 43.156.36.253
+  port: 443
+  password: WvH8ooM9hom4KOOJHFJz1x5umE0aV4R0
+  udp: true
+- name: 🇸🇬 SG-P050-trojan
+  type: trojan
+  server: 43.160.197.160
+  port: 443
+  password: 38f169d6-d202-4b1b-8db8-e6eb1648f5cf
+  udp: true
+- name: 🇰🇷 KR-P026-vmess
+  type: vmess
+  server: 146.56.40.117
+  port: 27675
+  uuid: 053ca0f4-057e-493d-ad30-5ba51f00f59c
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇭🇰 HK-P047-vmess
+  type: vmess
+  server: 165.154.244.100
+  port: 443
+  uuid: 2cc10f9c-fb02-3e45-b619-c3b98cde912a
+  alterId: 2
+  cipher: auto
+  udp: true
+  tls: true
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇯🇵 JP-P082-vmess
+  type: vmess
+  server: 172.105.219.18
+  port: 443
+  uuid: 927094d3-d678-4763-8591-e240d0bcae87
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇯🇵 JP-P083-ss
+  type: ss
+  server: 20.210.122.21
+  port: 443
+  cipher: aes-256-gcm
+  password: 233blog.com
+  udp: true
+- name: 🇭🇰 HK-P048-vmess
+  type: vmess
+  server: 20.239.145.115
+  port: 443
+  uuid: 4893ed3e-8a5f-48dc-aa1e-bbc2e67a065b
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇯🇵 JP-P084-vmess
+  type: vmess
+  server: fullaccesstojapannetsubnode1.azurewebsites.net
+  port: 443
+  uuid: 274f11c6-f69b-40b9-8966-f39e06e97be7
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: fullaccesstojapannetsubnode1.azurewebsites.net
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: fullaccesstojapannetsubnode1.azurewebsites.net
+- name: 🇯🇵 JP-P085-ss
+  type: ss
+  server: 172.104.123.158
+  port: 8097
+  cipher: aes-256-cfb
+  password: eIW0Dnk69454e6nSwuspv9DmS201tQ0D
+  udp: true
+- name: 🇸🇬 SG-P051-vmess
+  type: vmess
+  server: 139.99.61.53
+  port: 80
+  uuid: 60f30e26-0af7-4b64-ba94-71450ed77e23
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /vmess
+- name: 🇯🇵 JP-P086-trojan
+  type: trojan
+  server: 13.230.139.12
+  port: 443
+  password: UX82473651
+  udp: true
+- name: 🇯🇵 JP-P087-trojan
+  type: trojan
+  server: 18.179.31.199
+  port: 443
+  password: ND91608427
+  udp: true
+- name: 🇸🇬 SG-P052-trojan
+  type: trojan
+  server: happy-mutt.rooster465.autos
+  port: 443
+  password: ND91608427
+  udp: true
+- name: 🇭🇰 HK-P049-trojan
+  type: trojan
+  server: 83.229.121.78
+  port: 8443
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  udp: true
+- name: 🇸🇬 SG-P053-vmess
+  type: vmess
+  server: 157.230.36.235
+  port: 80
+  uuid: b484d576-b3e3-4ac5-b108-88a300dfe7e3
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /graphql
+    headers:
+      Host: 157.230.36.235
+- name: 🇭🇰 HK-P050-vmess
+  type: vmess
+  server: 219.76.13.180
+  port: 443
+  uuid: 5f64fa65-7b14-49c5-954d-aa15c6bfcacd
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: clash6.ssr-free.xyz
+  network: ws
+  ws-opts:
+    path: /dongtaiwang.com
+    headers:
+      Host: clash6.ssr-free.xyz
+- name: 🇸🇬 SG-P054-trojan
+  type: trojan
+  server: 81.28.13.92
+  port: 443
+  password: IQ68037294
+  udp: true
+- name: 🇸🇬 SG-P055-trojan
+  type: trojan
+  server: endless-kiwi.rooster465.autos
+  port: 443
+  password: IQ68037294
+  udp: true
+- name: 🇰🇷 KR-P027-trojan
+  type: trojan
+  server: 158.247.253.243
+  port: 443
+  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
+  udp: true
+- name: 🇸🇬 SG-P056-vmess
+  type: vmess
+  server: 15.235.147.186
+  port: 80
+  uuid: 6fea1649-425b-4092-bf53-29792152c925
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /sshkit/Ertusg86/635014638c264/
+- name: 🇯🇵 JP-P089-trojan
+  type: trojan
+  server: 193.123.160.109
+  port: 8443
+  password: F3NzMNuYnG7akU2mSlBY
+  udp: true
+- name: 🇰🇷 KR-P028-vmess
+  type: vmess
+  server: 152.69.230.170
+  port: 80
+  uuid: 6aa24ded-5f15-48c7-8cba-3e2a159d6b77
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇸🇬 SG-P057-ss
+  type: ss
+  server: 103.36.91.32
+  port: 8388
+  cipher: chacha20-ietf
+  password: asd123456
+  udp: true
+- name: 🇯🇵 JP-P090-vmess
+  type: vmess
+  server: 172.111.146.64
+  port: 80
+  uuid: 05b8c783-7f59-47f9-9923-06a465679f6a
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /vmess/
+- name: 🇯🇵 JP-P091-vmess
+  type: vmess
+  server: 168.110.63.247
+  port: 8081
+  uuid: c3bde296-8e44-4b8c-a325-577d5b3cc7c8
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /vless
+proxy-groups:
+- name: ALL
+  type: select
+  proxies:
+  - 🇸🇬 SG-01-vless
+  - 🇸🇬 SG-02-vless
+  - 🇸🇬 SG-03-trojan
+  - 🇸🇬 SG-04-vless
+  - 🇯🇵 JP-01-vless
+  - 🇺🇸 CF-01-vless
+  - 🇫🇮 CF-02-vless
+  - 🇭🇰 HK-01-vmess
+  - 🇭🇰 HK-02-vmess
+  - 🇯🇵 JP-02-vmess
+  - 🌐 CF-03-vmess
+  - 🇭🇰 HK-03-vmess
+  - 🌐 CF-04-trojan
+  - 🌐 CF-05-vmess
+  - 🌐 CF-06-vmess
+  - 🌐 CF-07-vmess
+  - 🌐 CF-08-vmess
+  - 🌐 CF-09-vmess
+  - 🌐 CF-10-vmess
+  - 🌐 CF-11-vmess
+  - 🌐 CF-12-vmess
+  - 🌐 CF-13-vmess
+  - 🌐 CF-14-vmess
+  - 🌐 CF-15-vmess
+  - 🌐 CF-16-vmess
+  - 🌐 CF-17-vmess
+  - 🌐 CF-18-vmess
+  - 🌐 CF-19-vmess
+  - 🌐 CF-20-vmess
+  - 🌐 CF-21-vmess
+  - 🌐 CF-22-vmess
+  - 🌐 CF-23-vmess
+  - 🌐 CF-24-vmess
+  - 🌐 CF-25-vmess
+  - 🌐 CF-26-vmess
+  - 🌐 CF-27-vless
+  - 🌐 CF-28-vless
+  - 🌐 CF-29-vless
+  - 🌐 CF-30-vmess
+  - 🌐 CF-31-vless
+  - 🇸🇬 SG-P001-vless
+  - 🇰🇷 KR-P001-vless
+  - 🇸🇬 SG-P002-vless
+  - 🇸🇬 SG-P003-vless
+  - 🇸🇬 SG-P006-vless
+  - 🇸🇬 SG-P008-vless
+  - 🇭🇰 HK-P001-ss
+  - 🇯🇵 JP-P001-ss
+  - 🇯🇵 JP-P002-ss
+  - 🇯🇵 JP-P003-ss
+  - 🇯🇵 JP-P004-ss
+  - 🇯🇵 JP-P005-ss
+  - 🇯🇵 JP-P006-ss
+  - 🇯🇵 JP-P007-ss
+  - 🇯🇵 JP-P008-ss
+  - 🇯🇵 JP-P009-ss
+  - 🇯🇵 JP-P010-ss
+  - 🇯🇵 JP-P011-ss
+  - 🇯🇵 JP-P012-ss
+  - 🇯🇵 JP-P013-ss
+  - 🇯🇵 JP-P014-ss
+  - 🇯🇵 JP-P015-ss
+  - 🇯🇵 JP-P016-ss
+  - 🇯🇵 JP-P017-ss
+  - 🇯🇵 JP-P018-ss
+  - 🇯🇵 JP-P019-ss
+  - 🇰🇷 KR-P002-ss
+  - 🇸🇬 SG-P009-ss
+  - 🇸🇬 SG-P010-ss
+  - 🇸🇬 SG-P011-ss
+  - 🇸🇬 SG-P012-ss
+  - 🇸🇬 SG-P013-ss
+  - 🇭🇰 HK-P002-trojan
+  - 🇯🇵 JP-P020-vless
+  - 🇯🇵 JP-P021-vless
+  - 🇭🇰 HK-P003-vless
+  - 🇯🇵 JP-P022-vless
+  - 🇭🇰 HK-P004-vmess
+  - 🇭🇰 HK-P005-vless
+  - 🇭🇰 HK-P006-vmess
+  - 🇭🇰 HK-P007-vless
+  - 🇭🇰 HK-P008-vmess
+  - 🇯🇵 JP-P023-vless
+  - 🇰🇷 KR-P003-vless
+  - 🇯🇵 JP-P024-vless
+  - 🇸🇬 SG-P015-vless
+  - 🇯🇵 JP-P025-trojan
+  - 🇭🇰 HK-P009-hysteria2
+  - 🇭🇰 HK-P010-hysteria2
+  - 🇭🇰 HK-P011-hysteria2
+  - 🇭🇰 HK-P012-vless
+  - 🇸🇬 SG-P016-vless
+  - 🇸🇬 SG-P017-vmess
+  - 🇰🇷 KR-P004-vmess
+  - 🇭🇰 HK-P013-trojan
+  - 🇯🇵 JP-P027-ss
+  - 🇭🇰 HK-P014-vmess
+  - 🇭🇰 HK-P015-vmess
+  - 🇭🇰 HK-P018-vmess
+  - 🇭🇰 HK-P019-vmess
+  - 🇭🇰 HK-P020-vmess
+  - 🇭🇰 HK-P021-vmess
+  - 🇯🇵 JP-P028-ss
+  - 🇯🇵 JP-P029-ss
+  - 🇯🇵 JP-P030-ss
+  - 🇯🇵 JP-P031-ss
+  - 🇯🇵 JP-P032-ss
+  - 🇸🇬 SG-P018-ss
+  - 🇸🇬 SG-P019-ss
+  - 🇯🇵 JP-P033-ss
+  - 🇭🇰 HK-P022-vmess
+  - 🇰🇷 KR-P005-vmess
+  - 🇰🇷 KR-P006-vmess
+  - 🇯🇵 JP-P034-vmess
+  - 🇯🇵 JP-P035-vmess
+  - 🇸🇬 SG-P020-vmess
+  - 🇸🇬 SG-P021-vmess
+  - 🇰🇷 KR-P007-vmess
+  - 🇸🇬 SG-P022-vmess
+  - 🇸🇬 SG-P023-vmess
+  - 🇸🇬 SG-P024-vmess
+  - 🇭🇰 HK-P023-vmess
+  - 🇰🇷 KR-P008-trojan
+  - 🇯🇵 JP-P036-trojan
+  - 🇯🇵 JP-P037-vmess
+  - 🇸🇬 SG-P025-vmess
+  - 🇸🇬 SG-P026-vmess
+  - 🇰🇷 KR-P009-vmess
+  - 🇰🇷 KR-P010-vmess
+  - 🇰🇷 KR-P011-vmess
+  - 🇯🇵 JP-P038-vmess
+  - 🇰🇷 KR-P012-ss
+  - 🇸🇬 SG-P027-vmess
+  - 🇸🇬 SG-P028-ss
+  - 🇯🇵 JP-P039-ss
+  - 🇯🇵 JP-P040-ss
+  - 🇯🇵 JP-P041-ss
+  - 🇰🇷 KR-P013-ss
+  - 🇸🇬 SG-P029-vmess
+  - 🇸🇬 SG-P030-vmess
+  - 🇸🇬 SG-P031-trojan
+  - 🇭🇰 HK-P024-ss
+  - 🇯🇵 JP-P042-trojan
+  - 🇭🇰 HK-P025-ss
+  - 🇯🇵 JP-P043-trojan
+  - 🇭🇰 HK-P026-ss
+  - 🇸🇬 SG-P032-ss
+  - 🇰🇷 KR-P014-trojan
+  - 🇭🇰 HK-P027-ss
+  - 🇯🇵 JP-P044-trojan
+  - 🇭🇰 HK-P028-ss
+  - 🇯🇵 JP-P045-vmess
+  - 🇭🇰 HK-P029-ss
+  - 🇯🇵 JP-P046-trojan
+  - 🇯🇵 JP-P047-trojan
+  - 🇰🇷 KR-P015-trojan
+  - 🇰🇷 KR-P016-trojan
+  - 🇭🇰 HK-P030-ss
+  - 🇯🇵 JP-P048-trojan
+  - 🇸🇬 SG-P033-ss
+  - 🇯🇵 JP-P049-trojan
+  - 🇯🇵 JP-P050-trojan
+  - 🇰🇷 KR-P017-ss
+  - 🇯🇵 JP-P051-ss
+  - 🇸🇬 SG-P034-vmess
+  - 🇭🇰 HK-P031-ss
+  - 🇭🇰 HK-P032-ss
+  - 🇯🇵 JP-P052-trojan
+  - 🇯🇵 JP-P053-trojan
+  - 🇯🇵 JP-P054-trojan
+  - 🇭🇰 HK-P033-ss
+  - 🇭🇰 HK-P034-trojan
+  - 🇸🇬 SG-P035-ss
+  - 🇯🇵 JP-P055-trojan
+  - 🇰🇷 KR-P018-trojan
+  - 🇯🇵 JP-P056-trojan
+  - 🇯🇵 JP-P057-trojan
+  - 🇯🇵 JP-P058-ss
+  - 🇭🇰 HK-P035-vmess
+  - 🇰🇷 KR-P019-trojan
+  - 🇭🇰 HK-P036-vmess
+  - 🇯🇵 JP-P059-trojan
+  - 🇰🇷 KR-P020-ss
+  - 🇭🇰 HK-P037-ss
+  - 🇭🇰 HK-P038-ss
+  - 🇯🇵 JP-P060-trojan
+  - 🇯🇵 JP-P061-vmess
+  - 🇭🇰 HK-P039-trojan
+  - 🇰🇷 KR-P021-trojan
+  - 🇯🇵 JP-P062-trojan
+  - 🇯🇵 JP-P063-trojan
+  - 🇯🇵 JP-P064-trojan
+  - 🇯🇵 JP-P065-trojan
+  - 🇯🇵 JP-P066-trojan
+  - 🇭🇰 HK-P040-ss
+  - 🇰🇷 KR-P022-trojan
+  - 🇸🇬 SG-P036-ss
+  - 🇯🇵 JP-P067-trojan
+  - 🇯🇵 JP-P068-trojan
+  - 🇸🇬 SG-P037-trojan
+  - 🇭🇰 HK-P041-ss
+  - 🇭🇰 HK-P042-vmess
+  - 🇸🇬 SG-P038-vmess
+  - 🇭🇰 HK-P043-trojan
+  - 🇯🇵 JP-P069-trojan
+  - 🇯🇵 JP-P070-vmess
+  - 🇭🇰 HK-P044-trojan
+  - 🇭🇰 HK-P045-trojan
+  - 🇯🇵 JP-P071-trojan
+  - 🇯🇵 JP-P072-trojan
+  - 🇯🇵 JP-P073-trojan
+  - 🇯🇵 JP-P074-trojan
+  - 🇰🇷 KR-P023-trojan
+  - 🇯🇵 JP-P075-trojan
+  - 🇰🇷 KR-P024-vmess
+  - 🇯🇵 JP-P076-vmess
+  - 🇸🇬 SG-P039-vmess
+  - 🇯🇵 JP-P077-vmess
+  - 🇸🇬 SG-P040-vmess
+  - 🇸🇬 SG-P041-vmess
+  - 🇯🇵 JP-P078-vmess
+  - 🇭🇰 HK-P046-vmess
+  - 🇸🇬 SG-P042-vmess
+  - 🇸🇬 SG-P043-vmess
+  - 🇸🇬 SG-P044-vmess
+  - 🇰🇷 KR-P025-ss
+  - 🇯🇵 JP-P079-ss
+  - 🇯🇵 JP-P080-ss
+  - 🇸🇬 SG-P045-vmess
+  - 🇸🇬 SG-P046-vmess
+  - 🇸🇬 SG-P047-ss
+  - 🇯🇵 JP-P081-ss
+  - 🇸🇬 SG-P048-ss
+  - 🇸🇬 SG-P049-trojan
+  - 🇸🇬 SG-P050-trojan
+  - 🇰🇷 KR-P026-vmess
+  - 🇭🇰 HK-P047-vmess
+  - 🇯🇵 JP-P082-vmess
+  - 🇯🇵 JP-P083-ss
+  - 🇭🇰 HK-P048-vmess
+  - 🇯🇵 JP-P084-vmess
+  - 🇯🇵 JP-P085-ss
+  - 🇸🇬 SG-P051-vmess
+  - 🇯🇵 JP-P086-trojan
+  - 🇯🇵 JP-P087-trojan
+  - 🇸🇬 SG-P052-trojan
+  - 🇭🇰 HK-P049-trojan
+  - 🇸🇬 SG-P053-vmess
+  - 🇭🇰 HK-P050-vmess
+  - 🇸🇬 SG-P054-trojan
+  - 🇸🇬 SG-P055-trojan
+  - 🇰🇷 KR-P027-trojan
+  - 🇸🇬 SG-P056-vmess
+  - 🇯🇵 JP-P089-trojan
+  - 🇰🇷 KR-P028-vmess
+  - 🇸🇬 SG-P057-ss
+  - 🇯🇵 JP-P090-vmess
+  - 🇯🇵 JP-P091-vmess
+rules:
+- MATCH,ALL
