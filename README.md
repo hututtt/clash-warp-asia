@@ -1,6 +1,14 @@
-# clash.yaml — Actions 实测存活节点 + WARP（v4）
+# clash.yaml — Actions 实测存活节点 + WARP（v5）
 
 Mihomo / Clash 配置：GitHub Actions 实测存活的公开节点自动测速 + 自注册免费 WARP 兜底，国内流量直连。
+
+## v5 变更（2026-12-29 真机反馈）
+
+- 撤掉 `WARP-JP-RELAY` 中转条目和 `JP-RELAY` 组，`WARP` 组只留
+  `WARP-DIRECT-195` 直连一条。原因：v4 真机导入后 WARP/ASIA 全超时、
+  网页打不开，疑似组测速把同账号直连+中转并发握手、会话被踢；
+  切回 v3 后直连恢复（582ms）。中转等亚洲节点在国内实测有活的再加回。
+- `ASIA-AUTO` 仍为 v4 的 29 条 Actions 实测活节点，待真机逐个测。
 
 ## v4 变更（2026-12-29，GitHub Actions 实测）
 
@@ -20,12 +28,10 @@ Mihomo / Clash 配置：GitHub Actions 实测存活的公开节点自动测速 +
 ## 结构
 
 - `PROXY`（select）：`WARP` / `ASIA-AUTO` / `DIRECT`
-- `WARP`（select，手动切换）：`WARP-DIRECT-195`（162.159.195.1:2408，真机实测
-  213–227ms，trace 落点 colo=LAX、loc=CN）→ `WARP-JP-RELAY`
-  （WireGuard 经 `JP-RELAY` 组 `dialer-proxy` 中转到 162.159.192.3:2408），MTU 1280。
-  同账号多入口不做自动健康检查（v2 五入口 fallback 全灭的教训）。
+- `WARP`（select）：只含 `WARP-DIRECT-195`（162.159.195.1:2408，真机实测
+  213–582ms，trace 落点 colo=LAX、loc=CN），MTU 1280。
+  同账号多入口不并存（v2 五入口 fallback 全灭、v4 组测速疑似踢会话的教训）。
 - `ASIA-AUTO`（url-test，generate_204，600s，lazy，容差 50ms）：29 条 Actions 实测活节点
-- `JP-RELAY`（url-test，600s，lazy）：活节点延迟前 10 条，作 WARP 中转候选
 - 规则：Loyalsoldier/clash-rules 的 `private` / `lancidr` / `direct` / `cncidr`
   规则集（jsDelivr）直连，其余 `MATCH,PROXY`
 
@@ -36,11 +42,13 @@ Mihomo / Clash 配置：GitHub Actions 实测存活的公开节点自动测速 +
 - v2：72 条亚洲节点 + 五条同账号 WireGuard 入口 fallback，**一个都连不上，包括 WARP**。
   疑似同账号多入口被健康检查并发拨号、会话互相踢。
 - v3：WARP 砍到 2 条改 select；亚洲池改 CF 前置 40 条（未实测）。
-- v4：亚洲池改为 Actions 实测活的 29 条。
+- v4：亚洲池改为 Actions 实测活的 29 条；真机导入后全超时、网页打不开，疑似组测速并发握手踢会话，切回 v3 直连恢复 582ms。
+- v5：撤中转，WARP 只留直连。
 
 ## 说明
 
 WARP 为 wgcf 方式自注册的免费账号（入口 IP 未用默认域名），私钥在 `clash.yaml` 里，
-拿到文件/链接的人都能用这个账号。日本中转要求中转节点支持 UDP，公开节点不保证；
-直连不通时在 WARP 组手动切到 `WARP-JP-RELAY` 试，落点是否离开 LAX 以
+拿到文件/链接的人都能用这个账号。落点以
 `https://cp.cloudflare.com/cdn-cgi/trace` 的 `colo=` 为准。
+订阅更新用不钉版本链接 `https://gcore.jsdelivr.net/gh/hututtt/clash-warp-asia@main/clash.yaml`
+（cdn.jsdelivr.net 在国内连不上，testingcf 的 @main 缓存滞后）。

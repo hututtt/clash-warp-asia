@@ -1,10 +1,11 @@
-# Mihomo/Clash config v4: GitHub Actions-tested alive nodes (url-test) + self-registered free WARP (select)
+# Mihomo/Clash config v5: Actions-tested alive nodes (url-test) + self-registered free WARP direct only
 # WARNING: contains WARP private-key. Anyone with this file/link can use this WARP account.
 # Node pool tested 2026-12-29 by GitHub Actions (run 52345722433) from an overseas runner:
 # 29/258 candidates answered generate_204; ASIA-AUTO holds those 29 alive nodes, delay-sorted.
 # Alive on an overseas runner does NOT guarantee usable from mainland China; device url-test decides.
 # WARP: only WARP-DIRECT-195 (162.159.195.1:2408, device-verified ~213-227ms, colo=LAX)
-# + WARP-JP-RELAY, group type select (no concurrent health-checks on same account).
+# WARP group contains only WARP-DIRECT-195 (relay removed in v5 to avoid
+# concurrent same-account handshakes kicking the session during delay tests).
 mixed-port: 7890
 allow-lan: false
 mode: rule
@@ -277,18 +278,6 @@ proxies:
   - 191
   mtu: 1280
   udp: true
-- name: WARP-JP-RELAY
-  type: wireguard
-  server: 162.159.192.3
-  port: 2408
-  ip: 172.16.0.2
-  ipv6: 2606:4700:110:82e9:4da2:88fc:896c:860d
-  private-key: MMHmVGpeTMkTHKcGVGSG4bs+rVIlbPW+xIPODh5njGk=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved: *id001
-  mtu: 1280
-  udp: true
-  dialer-proxy: JP-RELAY
 proxy-groups:
 - name: PROXY
   type: select
@@ -332,28 +321,10 @@ proxy-groups:
   - 🇰🇷 KR-P001-vless
   - 🇯🇵 JP-P005-ss
   - 🇯🇵 JP-P008-ss
-- name: JP-RELAY
-  type: url-test
-  url: https://cp.cloudflare.com/generate_204
-  interval: 600
-  tolerance: 50
-  lazy: true
-  proxies:
-  - 🇭🇰 HK-P006-vmess
-  - 🇭🇰 HK-P008-vmess
-  - 🇯🇵 JP-P032-ss
-  - 🇯🇵 JP-P029-ss
-  - 🇯🇵 JP-P028-ss
-  - 🇯🇵 JP-P090-vmess
-  - 🇯🇵 JP-P030-ss
-  - 🇯🇵 JP-P033-ss
-  - 🇯🇵 JP-P031-ss
-  - 🇭🇰 HK-P001-ss
 - name: WARP
   type: select
   proxies:
   - WARP-DIRECT-195
-  - WARP-JP-RELAY
 rule-providers:
   direct:
     type: http
