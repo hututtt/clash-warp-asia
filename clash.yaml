@@ -1,0 +1,568 @@
+# Mihomo/Clash config: Asia public nodes (url-test) + self-registered free WARP (fallback)
+# WARNING: contains WARP private-key. Anyone with this file/link can use this WARP account.
+# Nodes were NOT latency-verified on the build machine (outbound TCP/UDP blocked there);
+# ASIA-AUTO / JP-RELAY url-test on your device picks the fastest. WARP endpoints untested.
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: true
+unified-delay: true
+tcp-concurrent: true
+dns:
+  enable: true
+  ipv6: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+  - '*.lan'
+  - localhost.ptlogin2.qq.com
+  nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  fallback:
+  - https://1.1.1.1/dns-query
+  - https://8.8.8.8/dns-query
+  fallback-filter:
+    geoip: false
+  proxy-server-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+proxies:
+- name: 🇯🇵 JP-01-trojan
+  type: trojan
+  server: trs09.bolab.net
+  port: 443
+  password: 7a566d21dfcd0f12490275fd3dd3cfc4
+  udp: true
+- name: 🇯🇵 JP-02-vmess
+  type: vmess
+  server: fullaccesstojapannetsubnode1.azurewebsites.net
+  port: 443
+  uuid: 274f11c6-f69b-40b9-8966-f39e06e97be7
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: fullaccesstojapannetsubnode1.azurewebsites.net
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: fullaccesstojapannetsubnode1.azurewebsites.net
+- name: 🇯🇵 JP-03-ss
+  type: ss
+  server: 20.210.122.21
+  port: 443
+  cipher: aes-256-gcm
+  password: 233blog.com
+  udp: true
+- name: 🇯🇵 JP-04-trojan
+  type: trojan
+  server: trs12.bolab.net
+  port: 443
+  password: 14bdba6dede262387ebdebaa706e1c90
+  udp: true
+- name: 🇯🇵 JP-05-vmess
+  type: vmess
+  server: suzhihan.eu.org
+  port: 443
+  uuid: 0b873cff-11ab-4716-c41a-04f886135091
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: suzhihan.eu.org
+  network: ws
+  ws-opts:
+    path: /roewesu
+    headers:
+      Host: suzhihan.eu.org
+- name: 🇯🇵 JP-06-ss
+  type: ss
+  server: 163.8.44.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇯🇵 JP-07-trojan
+  type: trojan
+  server: 132.226.5.246
+  port: 443
+  password: 4f7dc540-d244-4e64-af21-4b5bb300add3
+  udp: true
+  sni: www.tokyo2023.ga
+- name: 🇯🇵 JP-08-vmess
+  type: vmess
+  server: 172.105.223.136
+  port: 443
+  uuid: 8964ea79-1422-460e-b6e2-a16e83a22aab
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: www.microsoft.com
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: www.microsoft.com
+- name: 🇯🇵 JP-09-ss
+  type: ss
+  server: 82.47.148.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇯🇵 JP-10-trojan
+  type: trojan
+  server: 150.230.201.192
+  port: 443
+  password: f42e1a2e-e650-44f4-8d17-bcb68663da18
+  udp: true
+  sni: www.seetheworldjp.ga
+- name: 🇯🇵 JP-11-vmess
+  type: vmess
+  server: 147.78.244.7
+  port: 443
+  uuid: c2907a9a-5024-41fd-be3c-30885585e3ef
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: virmach.qweasdzxc.gq
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: virmach.qweasdzxc.gq
+- name: 🇯🇵 JP-12-ss
+  type: ss
+  server: 82.47.148.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇭🇰 HK-01-trojan
+  type: trojan
+  server: 20.187.85.198
+  port: 443
+  password: b26e31e5-eac1-45b0-9069-83830bd69521
+  udp: true
+  sni: hkt.iamnotagoodman.com
+- name: 🇭🇰 HK-02-vmess
+  type: vmess
+  server: univstar-104-208-117-86.nip.io
+  port: 443
+  uuid: 328b2547-d141-4df4-a76e-4f1c2e361f5c
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: univstar-104-208-117-86.nip.io
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: univstar-104-208-117-86.nip.io
+- name: 🇭🇰 HK-03-ss
+  type: ss
+  server: 151.247.44.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇭🇰 HK-04-trojan
+  type: trojan
+  server: 104.208.100.101
+  port: 443
+  password: ceaea123-1b4b-469b-8358-bcd5f5529305
+  udp: true
+  sni: uk.liangyuandian.top
+- name: 🇭🇰 HK-05-vmess
+  type: vmess
+  server: 219.76.13.180
+  port: 443
+  uuid: 5f64fa65-7b14-49c5-954d-aa15c6bfcacd
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: clash6.ssr-free.xyz
+  network: ws
+  ws-opts:
+    path: /dongtaiwang.com
+    headers:
+      Host: clash6.ssr-free.xyz
+- name: 🇭🇰 HK-06-ss
+  type: ss
+  server: 148.66.56.99
+  port: 802
+  cipher: chacha20-ietf-poly1305
+  password: G!yBwPWH3Vao
+  udp: true
+- name: 🇭🇰 HK-07-trojan
+  type: trojan
+  server: 152.175.12.244
+  port: 55619
+  password: eadc39f6-48cf-4f35-b786-7d8606bb01a8
+  udp: true
+  sni: www.biliimg.com
+- name: 🇭🇰 HK-08-vmess
+  type: vmess
+  server: 188.116.22.171
+  port: 443
+  uuid: 4b0289b0-a363-4cb5-8ca0-f0e7f92d75f3
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  network: ws
+  ws-opts:
+    path: /vmess
+- name: 🇭🇰 HK-09-ss
+  type: ss
+  server: 148.66.56.98
+  port: 805
+  cipher: chacha20-ietf-poly1305
+  password: G!yBwPWH3Vao
+  udp: true
+- name: 🇸🇬 SG-01-trojan
+  type: trojan
+  server: happy-mutt.rooster465.autos
+  port: 443
+  password: ND91608427
+  udp: true
+- name: 🇸🇬 SG-02-vmess
+  type: vmess
+  server: 103.253.26.134
+  port: 443
+  uuid: aba50dd4-5484-3b05-b14a-4661caf862d5
+  alterId: 4
+  cipher: auto
+  udp: true
+  tls: true
+  servername: eeh7iewe.com
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: eeh7iewe.com
+- name: 🇸🇬 SG-03-ss
+  type: ss
+  server: 158.173.142.209
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇸🇬 SG-04-trojan
+  type: trojan
+  server: endless-kiwi.rooster465.autos
+  port: 443
+  password: IQ68037294
+  udp: true
+- name: 🇸🇬 SG-05-vmess
+  type: vmess
+  server: 103.253.26.20
+  port: 443
+  uuid: aba50dd4-5484-3b05-b14a-4661caf862d5
+  alterId: 4
+  cipher: auto
+  udp: true
+  tls: true
+  servername: zecjk.com
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: zecjk.com
+- name: 🇸🇬 SG-06-ss
+  type: ss
+  server: 149.88.106.74
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇸🇬 SG-07-trojan
+  type: trojan
+  server: 139.162.45.139
+  port: 443
+  password: FLpONjB2Lb
+  udp: true
+- name: 🇸🇬 SG-08-vmess
+  type: vmess
+  server: 202.61.141.130
+  port: 443
+  uuid: aba50dd4-5484-3b05-b14a-4661caf862d5
+  alterId: 4
+  cipher: auto
+  udp: true
+  tls: true
+  servername: 202.61.141.130
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 202.61.141.130
+- name: 🇸🇬 SG-09-ss
+  type: ss
+  server: 149.88.107.74
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇸🇬 SG-10-trojan
+  type: trojan
+  server: 43.156.36.253
+  port: 443
+  password: WvH8ooM9hom4KOOJHFJz1x5umE0aV4R0
+  udp: true
+- name: 🇸🇬 SG-11-vmess
+  type: vmess
+  server: 202.79.171.157
+  port: 443
+  uuid: fb3583a3-7717-4fe5-9146-3301861f9f41
+  alterId: 64
+  cipher: auto
+  udp: true
+  tls: true
+  network: ws
+  ws-opts:
+    path: /path/243535322906
+- name: 🇰🇷 KR-01-trojan
+  type: trojan
+  server: 150.230.249.20
+  port: 443
+  password: b5fc9fa9-796d-4185-a316-395ecac04a85
+  udp: true
+  sni: www.gomacau.gq
+- name: 🇰🇷 KR-02-vmess
+  type: vmess
+  server: 146.56.162.25
+  port: 443
+  uuid: 91646f9a-b4e9-4aca-bfe3-8892b3e58fe7
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: lg30.cfcdn3.xyz
+  network: ws
+  ws-opts:
+    path: /ray
+    headers:
+      Host: lg30.cfcdn3.xyz
+- name: 🇰🇷 KR-03-ss
+  type: ss
+  server: 13.209.12.182
+  port: 8443
+  cipher: chacha20-ietf-poly1305
+  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
+  udp: true
+- name: 🇰🇷 KR-04-trojan
+  type: trojan
+  server: 138.2.113.248
+  port: 443
+  password: 9c822f05-cfdc-479a-9534-60f3d4127435
+  udp: true
+- name: 🇰🇷 KR-05-vmess
+  type: vmess
+  server: 130.162.141.104
+  port: 443
+  uuid: 6093eefb-7ab6-41df-aba0-d5fa58147e10
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  network: ws
+  ws-opts:
+    path: /reffs7y26g0ua
+- name: 🇰🇷 KR-06-ss
+  type: ss
+  server: 115.161.136.145
+  port: 10099
+  cipher: chacha20-ietf-poly1305
+  password: '12242'
+  udp: true
+- name: 🇰🇷 KR-07-trojan
+  type: trojan
+  server: official.seoulcitygovernment.com.ua
+  port: 8443
+  password: 96983eb4-c8f1-316e-ab00-500014ed3d8b
+  udp: true
+- name: 🇰🇷 KR-08-vmess
+  type: vmess
+  server: 152.67.218.38
+  port: 443
+  uuid: b5e9480a-b7aa-40a4-f9a7-5299b5e363b4
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+- name: WARP-JP-RELAY
+  type: wireguard
+  server: 162.159.192.3
+  port: 2408
+  ip: 172.16.0.2
+  ipv6: 2606:4700:110:82e9:4da2:88fc:896c:860d
+  private-key: MMHmVGpeTMkTHKcGVGSG4bs+rVIlbPW+xIPODh5njGk=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved: &id001
+  - 173
+  - 224
+  - 191
+  mtu: 1280
+  udp: true
+  dialer-proxy: JP-RELAY
+- name: WARP-DIRECT-192
+  type: wireguard
+  server: 162.159.192.3
+  port: 2408
+  ip: 172.16.0.2
+  ipv6: 2606:4700:110:82e9:4da2:88fc:896c:860d
+  private-key: MMHmVGpeTMkTHKcGVGSG4bs+rVIlbPW+xIPODh5njGk=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved: *id001
+  mtu: 1280
+  udp: true
+- name: WARP-DIRECT-193
+  type: wireguard
+  server: 162.159.193.1
+  port: 2408
+  ip: 172.16.0.2
+  ipv6: 2606:4700:110:82e9:4da2:88fc:896c:860d
+  private-key: MMHmVGpeTMkTHKcGVGSG4bs+rVIlbPW+xIPODh5njGk=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved: *id001
+  mtu: 1280
+  udp: true
+- name: WARP-DIRECT-195
+  type: wireguard
+  server: 162.159.195.1
+  port: 2408
+  ip: 172.16.0.2
+  ipv6: 2606:4700:110:82e9:4da2:88fc:896c:860d
+  private-key: MMHmVGpeTMkTHKcGVGSG4bs+rVIlbPW+xIPODh5njGk=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved: *id001
+  mtu: 1280
+  udp: true
+proxy-groups:
+- name: PROXY
+  type: select
+  proxies:
+  - ASIA-AUTO
+  - WARP
+  - DIRECT
+- name: ASIA-AUTO
+  type: url-test
+  url: https://cp.cloudflare.com/generate_204
+  interval: 300
+  tolerance: 50
+  lazy: true
+  proxies:
+  - 🇯🇵 JP-01-trojan
+  - 🇯🇵 JP-02-vmess
+  - 🇯🇵 JP-03-ss
+  - 🇯🇵 JP-04-trojan
+  - 🇯🇵 JP-05-vmess
+  - 🇯🇵 JP-06-ss
+  - 🇯🇵 JP-07-trojan
+  - 🇯🇵 JP-08-vmess
+  - 🇯🇵 JP-09-ss
+  - 🇯🇵 JP-10-trojan
+  - 🇯🇵 JP-11-vmess
+  - 🇯🇵 JP-12-ss
+  - 🇭🇰 HK-01-trojan
+  - 🇭🇰 HK-02-vmess
+  - 🇭🇰 HK-03-ss
+  - 🇭🇰 HK-04-trojan
+  - 🇭🇰 HK-05-vmess
+  - 🇭🇰 HK-06-ss
+  - 🇭🇰 HK-07-trojan
+  - 🇭🇰 HK-08-vmess
+  - 🇭🇰 HK-09-ss
+  - 🇸🇬 SG-01-trojan
+  - 🇸🇬 SG-02-vmess
+  - 🇸🇬 SG-03-ss
+  - 🇸🇬 SG-04-trojan
+  - 🇸🇬 SG-05-vmess
+  - 🇸🇬 SG-06-ss
+  - 🇸🇬 SG-07-trojan
+  - 🇸🇬 SG-08-vmess
+  - 🇸🇬 SG-09-ss
+  - 🇸🇬 SG-10-trojan
+  - 🇸🇬 SG-11-vmess
+  - 🇰🇷 KR-01-trojan
+  - 🇰🇷 KR-02-vmess
+  - 🇰🇷 KR-03-ss
+  - 🇰🇷 KR-04-trojan
+  - 🇰🇷 KR-05-vmess
+  - 🇰🇷 KR-06-ss
+  - 🇰🇷 KR-07-trojan
+  - 🇰🇷 KR-08-vmess
+- name: JP-RELAY
+  type: url-test
+  url: https://cp.cloudflare.com/generate_204
+  interval: 300
+  tolerance: 50
+  lazy: true
+  proxies:
+  - 🇯🇵 JP-01-trojan
+  - 🇯🇵 JP-02-vmess
+  - 🇯🇵 JP-03-ss
+  - 🇯🇵 JP-04-trojan
+  - 🇯🇵 JP-05-vmess
+  - 🇯🇵 JP-06-ss
+  - 🇯🇵 JP-07-trojan
+  - 🇯🇵 JP-08-vmess
+  - 🇯🇵 JP-09-ss
+  - 🇯🇵 JP-10-trojan
+  - 🇯🇵 JP-11-vmess
+  - 🇯🇵 JP-12-ss
+- name: WARP
+  type: fallback
+  url: https://cp.cloudflare.com/generate_204
+  interval: 300
+  lazy: true
+  proxies:
+  - WARP-JP-RELAY
+  - WARP-DIRECT-192
+  - WARP-DIRECT-193
+  - WARP-DIRECT-195
+rule-providers:
+  direct:
+    type: http
+    behavior: domain
+    format: text
+    interval: 86400
+    url: https://testingcf.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/direct.txt
+    path: ./ruleset/direct.txt
+  private:
+    type: http
+    behavior: domain
+    format: text
+    interval: 86400
+    url: https://testingcf.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/private.txt
+    path: ./ruleset/private.txt
+  lancidr:
+    type: http
+    behavior: ipcidr
+    format: text
+    interval: 86400
+    url: https://testingcf.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/lancidr.txt
+    path: ./ruleset/lancidr.txt
+  cncidr:
+    type: http
+    behavior: ipcidr
+    format: text
+    interval: 86400
+    url: https://testingcf.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/cncidr.txt
+    path: ./ruleset/cncidr.txt
+rules:
+- RULE-SET,private,DIRECT
+- RULE-SET,lancidr,DIRECT,no-resolve
+- RULE-SET,direct,DIRECT
+- RULE-SET,cncidr,DIRECT
+- MATCH,PROXY
