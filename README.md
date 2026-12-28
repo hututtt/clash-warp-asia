@@ -1,6 +1,11 @@
-# clash.yaml — Actions 实测存活节点 + WARP（v5）
+# clash.yaml — Actions 实测存活节点 + WARP（v6）
 
 Mihomo / Clash 配置：GitHub Actions 实测存活的公开节点自动测速 + 自注册免费 WARP 兜底，国内流量直连。
+
+## v6 变更（2026-12-29 真机反馈）
+
+- WARP 入口端口 2408 → 4500（IP 仍 162.159.195.1）。v5 真机 WARP 通但
+  642ms，亚洲节点仍超时；换端口试 UDP QoS/路由是否改善，不行回 v5。
 
 ## v5 变更（2026-12-29 真机反馈）
 

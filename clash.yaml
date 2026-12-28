@@ -1,4 +1,4 @@
-# Mihomo/Clash config v5: Actions-tested alive nodes (url-test) + self-registered free WARP direct only
+# Mihomo/Clash config v6: Actions-tested alive nodes (url-test) + self-registered free WARP direct only
 # WARNING: contains WARP private-key. Anyone with this file/link can use this WARP account.
 # Node pool tested 2026-12-29 by GitHub Actions (run 52345722433) from an overseas runner:
 # 29/258 candidates answered generate_204; ASIA-AUTO holds those 29 alive nodes, delay-sorted.
@@ -267,7 +267,7 @@ proxies:
 - name: WARP-DIRECT-195
   type: wireguard
   server: 162.159.195.1
-  port: 2408
+  port: 4500
   ip: 172.16.0.2
   ipv6: 2606:4700:110:82e9:4da2:88fc:896c:860d
   private-key: MMHmVGpeTMkTHKcGVGSG4bs+rVIlbPW+xIPODh5njGk=
