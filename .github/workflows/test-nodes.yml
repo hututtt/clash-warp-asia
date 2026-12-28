@@ -1,0 +1,46 @@
+name: test-nodes
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'pool.yaml'
+      - 'test_nodes.py'
+      - '.github/workflows/test-nodes.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: test-nodes
+  cancel-in-progress: false
+
+jobs:
+  test-nodes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download mihomo v1.19.36
+        run: |
+          curl -L -o mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-amd64-v1.19.36.gz
+          gunzip -f mihomo.gz
+          chmod +x mihomo
+          ./mihomo -v
+
+      - name: Delay-test pool nodes
+        run: python3 test_nodes.py --mihomo ./mihomo
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results.json results.md
+          if git diff --cached --quiet; then
+            echo "No result changes, skipping commit."
+          else
+            git commit -m "test: node delay results [skip ci]"
+            git push
+          fi
